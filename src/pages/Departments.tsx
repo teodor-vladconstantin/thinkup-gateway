@@ -84,15 +84,14 @@ export default function Departments() {
       <div className="pt-32 pb-20 px-4 relative">
         <div className="max-w-7xl mx-auto">
           <header className="text-center mb-20 space-y-6">
-            <h1 className="text-5xl md:text-6xl font-bold text-white tracking-tight">
-              Departments of{" "}
+            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+              Departamentele{" "}
               <span className="font-serif italic text-purple-300">
                 ThinkUp Academy
               </span>
             </h1>
             <p className="text-purple-100/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
-              Meet the talented individuals driving innovation and excellence
-              across our diverse departments.
+              Oamenii din spatele proiectelor, pe departamente.
             </p>
           </header>
 
@@ -134,7 +133,7 @@ export default function Departments() {
                   ) : (
                     <div className="bg-white/5 border border-dashed border-white/10 rounded-2xl p-12 text-center backdrop-blur-sm">
                       <p className="text-purple-200/60 text-lg">
-                        No members found in this department yet.
+                        Încă nu există membri în acest departament.
                       </p>
                     </div>
                   )}
