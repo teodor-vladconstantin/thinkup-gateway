@@ -16,16 +16,13 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-[#1a0b2e] font-sans">
       <div className="relative pt-32 pb-20 px-4">
-        {/* Background Elements */}
-        <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-purple-900/20 to-transparent pointer-events-none" />
-        
         <div className="max-w-7xl mx-auto relative z-10">
           <header className="text-center mb-16 space-y-6">
             <h1 className="text-5xl md:text-6xl font-bold text-white tracking-tight">
-              Our <span className="font-serif italic text-purple-300">Blog</span>
+              <span className="font-serif italic text-purple-300">Blog</span>
             </h1>
             <p className="text-purple-100/80 text-lg md:text-xl max-w-2xl mx-auto font-light">
-              Insights, updates, and stories from the ThinkUp Academy community.
+              Noutăți și povești din comunitatea ThinkUp Academy.
             </p>
           </header>
 
@@ -59,7 +56,7 @@ export default function Blog() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        <span className="text-sm tracking-widest uppercase">No Image</span>
+                        <span className="text-sm tracking-widest uppercase">Fără imagine</span>
                       </div>
                     )}
                   </div>
@@ -68,7 +65,7 @@ export default function Blog() {
                     <div className="flex items-center justify-between text-xs font-medium text-purple-600 mb-4 uppercase tracking-wider">
                       <div className="flex items-center gap-2">
                         <Calendar className="w-3 h-3" />
-                        <span>{new Date(post.created_at).toLocaleDateString()}</span>
+                        <span>{new Date(post.created_at).toLocaleDateString("ro-RO")}</span>
                       </div>
                     </div>
                     
@@ -84,7 +81,7 @@ export default function Blog() {
                     
                     <div className="mt-auto pt-6 border-t border-gray-100">
                       <span className="text-sm font-bold text-purple-700 flex items-center gap-2 group-hover:gap-3 transition-all">
-                        Read Story <ArrowRight className="w-4 h-4" />
+                        Citește <ArrowRight className="w-4 h-4" />
                       </span>
                     </div>
                   </div>
@@ -93,7 +90,7 @@ export default function Blog() {
               
               {posts?.length === 0 && (
                 <div className="col-span-full text-center py-24 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-sm">
-                  <p className="text-xl text-white/60 font-light">No articles published yet.</p>
+                  <p className="text-xl text-white/60 font-light">Încă nu există articole publicate.</p>
                 </div>
               )}
             </div>

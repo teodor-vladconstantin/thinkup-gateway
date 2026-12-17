@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, HandHeart } from "lucide-react";
+import { HandHeart } from "lucide-react";
 
 export default function Contribute() {
   return (
@@ -10,17 +10,17 @@ export default function Contribute() {
         </div>
         
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-          Contribute to <span className="font-serif italic text-purple-300">ThinkUp</span>
+          Susține <span className="font-serif italic text-purple-300">ThinkUp</span>
         </h1>
         
         <p className="text-xl text-purple-100/60 leading-relaxed font-light">
-          We are currently building our contribution platform. Soon you'll be able to support student projects directly.
+          Pregătim o platformă de contribuții prin care vei putea susține direct proiectele elevilor. Până atunci, scrie-ne.
         </p>
 
         <div className="pt-8">
-           <Link to="/contact">
-            <button className="px-8 py-4 bg-white text-[#1a0b2e] rounded-full font-bold hover:bg-purple-50 transition-all shadow-lg hover:shadow-purple-500/20">
-              Get in Touch to Help
+           <Link to="/contact?tip=sponsorship">
+            <button className="px-8 py-4 bg-white text-[#1a0b2e] rounded-full font-bold hover:bg-purple-50 transition-all shadow-lg">
+              Vreau să ajut
             </button>
           </Link>
         </div>

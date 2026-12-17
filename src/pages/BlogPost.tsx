@@ -36,10 +36,10 @@ export default function BlogPost() {
     return (
       <div className="min-h-screen bg-[#1a0b2e] flex items-center justify-center p-4">
         <div className="bg-white rounded-xl p-12 text-center max-w-md w-full shadow-2xl">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Post not found</h1>
-          <p className="text-gray-500 mb-8">The article you are looking for does not exist or has been removed.</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">Articol negăsit</h1>
+          <p className="text-gray-500 mb-8">Articolul căutat nu există sau a fost șters.</p>
           <Link to="/blog" className="text-purple-600 hover:text-purple-800 font-semibold hover:underline">
-            ← Back to blog
+            ← Înapoi la blog
           </Link>
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function BlogPost() {
       <div className="relative pt-32 pb-32 px-4 bg-gradient-to-b from-purple-900/20 to-transparent">
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
           <Link to="/blog" className="inline-flex items-center gap-2 text-purple-300 hover:text-white transition-colors mb-6 text-sm font-medium tracking-wide uppercase">
-            <ArrowLeft className="h-4 w-4" /> Back to blog
+            <ArrowLeft className="h-4 w-4" /> Înapoi la blog
           </Link>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
@@ -62,12 +62,12 @@ export default function BlogPost() {
           <div className="flex items-center justify-center gap-6 text-purple-200/60 text-sm">
             <span className="flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              {new Date(post.created_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+              {new Date(post.created_at).toLocaleDateString("ro-RO", { year: "numeric", month: "long", day: "numeric" })}
             </span>
             <span>•</span>
             <span className="flex items-center gap-2">
               <Clock className="h-4 w-4" />
-              5 min read
+              5 min de citit
             </span>
           </div>
         </div>

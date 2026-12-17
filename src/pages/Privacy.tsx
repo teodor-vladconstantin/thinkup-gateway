@@ -6,85 +6,85 @@ export default function Privacy() {
       <div className="max-w-4xl mx-auto space-y-8">
         <div className="text-center space-y-4 mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Privacy <span className="font-serif italic text-purple-300">Policy</span>
+            Politica de <span className="font-serif italic text-purple-300">confidențialitate</span>
           </h1>
           <p className="text-purple-100/70 text-lg max-w-2xl mx-auto">
-            How we collect, use, and protect your data.
+            Cum colectăm, folosim și protejăm datele tale.
           </p>
         </div>
 
         <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
           <CardHeader>
-            <CardTitle className="text-2xl text-white">1. Information We Collect</CardTitle>
+            <CardTitle className="text-2xl text-white">1. Informațiile pe care le colectăm</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
             <p>
-              We collect information that you voluntarily provide to us when you:
+              Colectăm informațiile pe care ni le oferi voluntar atunci când:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>Apply for our programs or membership.</li>
-                <li>Fill out contact forms on our website.</li>
-                <li>Subscribe to our newsletters or updates.</li>
-                <li>Participate in our events or workshops.</li>
+                <li>Aplici la programele noastre sau pentru a deveni membru.</li>
+                <li>Completezi formularele de contact de pe site.</li>
+                <li>Te abonezi la newsletter sau la noutăți.</li>
+                <li>Participi la evenimentele sau atelierele noastre.</li>
             </ul>
             <p>
-              This information may include your name, email address, phone number, educational background, and other details relevant to your application or inquiry.
+              Aceste informații pot include numele, adresa de email, numărul de telefon, parcursul educațional și alte detalii relevante pentru aplicația sau solicitarea ta.
             </p>
           </CardContent>
         </Card>
 
         <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
           <CardHeader>
-            <CardTitle className="text-2xl text-white">2. How We Use Your Information</CardTitle>
+            <CardTitle className="text-2xl text-white">2. Cum folosim informațiile</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
             <p>
-              We use the information we collect to:
+              Folosim informațiile colectate pentru a:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>Process and evaluate your applications.</li>
-                <li>Communicate with you about our programs, events, and updates.</li>
-                <li>Improve our educational services and website functionality.</li>
-                <li>Respond to your inquiries and support requests.</li>
+                <li>Procesa și evalua aplicațiile tale.</li>
+                <li>Comunica cu tine despre programe, evenimente și noutăți.</li>
+                <li>Îmbunătăți serviciile educaționale și funcționarea site-ului.</li>
+                <li>Răspunde întrebărilor și solicitărilor tale.</li>
             </ul>
           </CardContent>
         </Card>
 
         <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
           <CardHeader>
-            <CardTitle className="text-2xl text-white">3. Data Security</CardTitle>
+            <CardTitle className="text-2xl text-white">3. Securitatea datelor</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
             <p>
-              We implement reasonable security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.
+              Aplicăm măsuri rezonabile de securitate pentru a proteja informațiile tale personale împotriva accesului, modificării, divulgării sau distrugerii neautorizate. Totuși, nicio metodă de transmitere prin internet nu este 100% sigură și nu putem garanta securitate absolută.
             </p>
           </CardContent>
         </Card>
 
         <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
           <CardHeader>
-            <CardTitle className="text-2xl text-white">4. Third-Party Services</CardTitle>
+            <CardTitle className="text-2xl text-white">4. Servicii terțe</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
             <p>
-              We may use third-party services (such as Supabase for database management or analytics tools) that process data on our behalf. These service providers are bound by confidentiality agreements and are restricted from using your data for other purposes.
+              Putem folosi servicii terțe (de exemplu Supabase pentru baza de date sau instrumente de analiză) care prelucrează date în numele nostru. Acești furnizori sunt obligați prin acorduri de confidențialitate și nu pot folosi datele tale în alte scopuri.
             </p>
           </CardContent>
         </Card>
 
         <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
           <CardHeader>
-            <CardTitle className="text-2xl text-white">5. Your Rights</CardTitle>
+            <CardTitle className="text-2xl text-white">5. Drepturile tale</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
             <p>
-              You have the right to request access to, correction of, or deletion of your personal data held by us. If you wish to exercise these rights, please contact us at <a href="mailto:contact@think-up.academy" className="text-purple-300 hover:text-white transition-colors">contact@think-up.academy</a>.
+              Ai dreptul să ceri accesul la datele tale personale deținute de noi, corectarea sau ștergerea lor. Pentru a exercita aceste drepturi, scrie-ne la <a href="mailto:contact@think-up.academy" className="text-purple-300 hover:text-white transition-colors">contact@think-up.academy</a>.
             </p>
           </CardContent>
         </Card>
 
         <div className="text-center text-purple-200/40 text-sm mt-12">
-            Last updated: {new Date().toLocaleDateString()}
+            Ultima actualizare: 17 decembrie 2026
         </div>
       </div>
     </div>
