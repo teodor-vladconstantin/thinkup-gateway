@@ -103,7 +103,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             aria-label={open ? "Închide meniul" : "Deschide meniul"}
           >
-            <span className="relative block">
+            <span className="relative block h-6 w-6">
               <Menu className={cn("h-6 w-6 absolute inset-0 transition-all duration-300", open ? "opacity-0 rotate-180 scale-75" : "opacity-100 rotate-0 scale-100")} />
               <X className={cn("h-6 w-6 absolute inset-0 transition-all duration-300", open ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-180 scale-75")} />
             </span>

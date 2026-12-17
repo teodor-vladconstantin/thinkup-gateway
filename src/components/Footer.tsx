@@ -44,7 +44,7 @@ export default function Footer() {
              <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-300/80">Contact</h3>
              <div className="space-y-2 text-sm text-purple-100/60">
                 <p>Aleea Băișoara 2a</p>
-                <p>Cluj-Napoca 400394, Romania</p>
+                <p>Cluj-Napoca 400394, România</p>
                 <p className="pt-2"><a href="tel:+40747045744" className="hover:text-white transition-colors">+40 747 045 744</a></p>
                 <p><a href="mailto:contact@think-up.academy" className="hover:text-white transition-colors">contact@think-up.academy</a></p>
              </div>
