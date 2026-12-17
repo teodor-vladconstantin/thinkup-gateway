@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PublicLayout from "./components/PublicLayout";
 import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
+import Impact from "./pages/Impact";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Departments from "./pages/Departments";
@@ -50,6 +51,7 @@ const App = () => (
           {/* Public */}
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Index />} />
+            <Route path="/impact" element={<Impact />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/departments" element={<Departments />} />
