@@ -16,29 +16,26 @@ export default function Footer() {
               </h2>
             </Link>
             <p className="text-purple-200/60 text-sm leading-relaxed max-w-xs">
-              Empowering the Next Generation of Leaders to turn good ideas into reality.
+              Sprijinim liceeni să transforme ideile bune în proiecte reale.
             </p>
           </div>
 
-          {/* Navigation */}
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-300/80">Discover</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-300/80">Descoperă</h3>
             <ul className="space-y-2">
-              <li><Link to="/departments" className="text-purple-100/60 hover:text-white transition-colors text-sm">Departments</Link></li>
+              <li><Link to="/impact" className="text-purple-100/60 hover:text-white transition-colors text-sm">Impact</Link></li>
+              <li><Link to="/departments" className="text-purple-100/60 hover:text-white transition-colors text-sm">Departamente</Link></li>
               <li><Link to="/blog" className="text-purple-100/60 hover:text-white transition-colors text-sm">Blog</Link></li>
-              <li><Link to="/partners" className="text-purple-100/60 hover:text-white transition-colors text-sm">Partners</Link></li>
-              <li><Link to="/join-us" className="text-purple-100/60 hover:text-white transition-colors text-sm">Join Us</Link></li>
             </ul>
           </div>
 
-           {/* Legal/Contact */}
-           <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-300/80">Support</h3>
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-300/80">Implică-te</h3>
             <ul className="space-y-2">
-              <li><Link to="/contact" className="text-purple-100/60 hover:text-white transition-colors text-sm">Contact Us</Link></li>
-              <li><Link to="/contribute" className="text-purple-100/60 hover:text-white transition-colors text-sm">Contribute</Link></li>
-              <li><Link to="/privacy" className="text-purple-100/60 hover:text-white transition-colors text-sm">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="text-purple-100/60 hover:text-white transition-colors text-sm">Terms of Service</Link></li>
+              <li><Link to="/join-us" className="text-purple-100/60 hover:text-white transition-colors text-sm">Înscrie-te</Link></li>
+              <li><Link to="/partners" className="text-purple-100/60 hover:text-white transition-colors text-sm">Parteneriate</Link></li>
+              <li><Link to="/contribute" className="text-purple-100/60 hover:text-white transition-colors text-sm">Contribuie</Link></li>
+              <li><Link to="/contact" className="text-purple-100/60 hover:text-white transition-colors text-sm">Contact</Link></li>
             </ul>
           </div>
 
@@ -52,7 +49,7 @@ export default function Footer() {
                 <p><a href="mailto:contact@think-up.academy" className="hover:text-white transition-colors">contact@think-up.academy</a></p>
              </div>
              <div className="flex gap-4 pt-2">
-                <a href="https://www.instagram.com/thinkup.academy/" target="_blank" rel="noopener noreferrer" className="bg-white/5 p-2 rounded-full hover:bg-white/10 hover:text-purple-300 transition-colors">
+                <a aria-label="Instagram ThinkUp Academy" href="https://www.instagram.com/thinkup.academy/" target="_blank" rel="noopener noreferrer" className="bg-white/5 p-2 rounded-full hover:bg-white/10 hover:text-purple-300 transition-colors">
                   <Instagram className="w-4 h-4" />
                 </a>
              </div>
@@ -61,8 +58,12 @@ export default function Footer() {
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-purple-200/40">
-            &copy; {currentYear} ThinkUp Academy. All rights reserved.
+            &copy; {currentYear} ThinkUp Academy. Toate drepturile rezervate.
           </p>
+          <div className="flex gap-6 text-xs text-purple-200/60">
+            <Link to="/privacy" className="hover:text-white">Confidențialitate</Link>
+            <Link to="/terms" className="hover:text-white">Termeni</Link>
+          </div>
         </div>
       </div>
     </footer>
