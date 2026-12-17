@@ -17,7 +17,7 @@ export default function JoinUs() {
       <div className="w-full max-w-3xl space-y-10">
         <div className="text-center space-y-4">
           <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Join the <span className="font-serif italic text-purple-300">Academy</span>
+            Alătură-te <span className="font-serif italic text-purple-300">Academiei</span>
           </h1>
           <p className="text-purple-100/70 text-lg">Alege campania de recrutare la care vrei să aplici.</p>
         </div>
