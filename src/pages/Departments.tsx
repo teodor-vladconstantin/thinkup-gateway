@@ -95,14 +95,11 @@ export default function Departments() {
               {dept.alumni.length > 0 && (
                 <div className="mt-14">
                   <h3 className="mb-4 text-xl font-semibold text-brand-plum">Alumni</h3>
-                  <ul className="grid gap-x-10 md:grid-cols-2">
+                  <div className={GRID}>
                     {dept.alumni.map((m) => (
-                      <li key={m.id} className="flex justify-between gap-4 border-b border-brand-plum/15 py-2 text-brand-ink">
-                        <span>{m.full_name}</span>
-                        <span className="text-brand-ink/60">{m.role}</span>
-                      </li>
+                      <Member key={m.id} m={m} />
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
             </div>
