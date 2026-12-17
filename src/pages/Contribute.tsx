@@ -1,29 +1,15 @@
 import { Link } from "react-router-dom";
-import { HandHeart } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 
 export default function Contribute() {
   return (
-    <div className="min-h-screen bg-[#1a0b2e] flex items-center justify-center p-4 font-sans text-white">
-      <div className="text-center space-y-8 max-w-2xl">
-        <div className="bg-purple-500/10 p-6 rounded-full inline-block backdrop-blur-sm">
-          <HandHeart className="w-16 h-16 text-purple-300" />
-        </div>
-        
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-          Susține <span className="font-serif italic text-purple-300">ThinkUp</span>
-        </h1>
-        
-        <p className="text-xl text-purple-100/60 leading-relaxed font-light">
+    <div className="bg-white text-brand-ink">
+      <PageHeader title="Susține ThinkUp" />
+      <div className="mx-auto max-w-6xl px-6 py-20">
+        <p className="mb-8 max-w-2xl text-xl leading-relaxed">
           Pregătim o platformă de contribuții prin care vei putea susține direct proiectele elevilor. Până atunci, scrie-ne.
         </p>
-
-        <div className="pt-8">
-           <Link to="/contact?tip=sponsorship">
-            <button className="px-8 py-4 bg-white text-[#1a0b2e] rounded-full font-bold hover:bg-purple-50 transition-all shadow-lg">
-              Vreau să ajut
-            </button>
-          </Link>
-        </div>
+        <Link to="/contact?tip=sponsorship" className="inline-block bg-brand-plum px-7 py-3 font-semibold text-white hover:bg-brand-ink">Vreau să ajut</Link>
       </div>
     </div>
   );

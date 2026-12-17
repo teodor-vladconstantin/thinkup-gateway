@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -9,8 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { INQUIRY_TYPES, parseInquiryType } from "@/lib/inquiries";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -55,72 +55,23 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-[#1a0b2e] flex flex-col items-center justify-center p-4 md:p-8 pt-24 font-sans">
-      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start pt-12">
-         {/* Left Side: Info */}
-        <div className="space-y-8 text-white">
-          <div>
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-              Hai să <span className="font-serif italic text-purple-300">vorbim</span>
-            </h1>
-            <p className="text-lg text-purple-100/70 leading-relaxed font-light">
-              Presă, parteneriate, sponsorizări sau o întrebare: alege tipul solicitării și completează formularul.
-            </p>
-          </div>
-          
-          <div className="space-y-6 pt-8 border-t border-white/10">
-            <div className="flex items-start gap-4">
-              <div className="p-4 bg-white/5 rounded-full text-purple-300">
-                <Mail className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">Email</h3>
-                <p className="text-purple-200/60">contact@think-up.academy</p>
-              </div>
-            </div>
-            
-            <div className="flex items-start gap-4">
-              <div className="p-4 bg-white/5 rounded-full text-purple-300">
-                <Phone className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">Telefon</h3>
-                <p className="text-purple-200/60">+40 747 045 744</p>
-                <p className="text-purple-200/60">Luni–vineri, 9:00–17:00</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="p-4 bg-white/5 rounded-full text-purple-300">
-                <MapPin className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">Adresă</h3>
-                <p className="text-purple-200/60">Aleea Băișoara 2a</p>
-                <p className="text-purple-200/60">Cluj-Napoca 400394, România</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Side: Form */}
-        <Card className="border-0 shadow-2xl bg-white rounded-2xl overflow-hidden self-start">
-          <CardHeader className="p-8 pb-4">
-            <CardTitle className="text-2xl font-bold text-gray-900">Trimite-ne un mesaj</CardTitle>
-            <CardDescription className="text-gray-500">
-              De obicei răspundem în 24 de ore.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="p-8 pt-4">
-            <form onSubmit={handleSubmit} className="space-y-6">
+    <div className="bg-white text-brand-ink">
+      <PageHeader title="Hai să vorbim">
+        Presă, parteneriate, sponsorizări sau o întrebare: alege tipul solicitării și completează formularul.
+      </PageHeader>
+      <div className="mx-auto grid max-w-6xl gap-16 px-6 py-20 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <h2 className="mb-2 text-3xl font-bold text-brand-plum">Trimite-ne un mesaj</h2>
+          <p className="mb-8 text-brand-ink/70">De obicei răspundem în 24 de ore.</p>
+          <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="type" className="text-gray-700">Tipul solicitării</Label>
+                <Label htmlFor="type" className="text-brand-ink">Tipul solicitării</Label>
                 <select
                   id="type"
                   name="type"
                   value={formData.type}
                   onChange={handleChange}
-                  className="h-10 w-full rounded-md border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+                  className="h-10 w-full border border-brand-plum/40 bg-white px-3 text-sm text-gray-900 focus:border-brand-plum focus:outline-none focus:ring-2 focus:ring-brand-mauve/30"
                 >
                   {INQUIRY_TYPES.map((t) => (
                     <option key={t.value} value={t.value}>{t.label}</option>
@@ -129,19 +80,19 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="organization" className="text-gray-700">Organizație (opțional)</Label>
+                <Label htmlFor="organization" className="text-brand-ink">Organizație (opțional)</Label>
                 <Input
                   id="organization"
                   name="organization"
                   maxLength={160}
                   value={formData.organization}
                   onChange={handleChange}
-                  className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20"
+                  className="rounded-none border-brand-plum/40 bg-white focus:border-brand-plum"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-gray-700">Nume complet</Label>
+                <Label htmlFor="name" className="text-brand-ink">Nume complet</Label>
                 <Input
                   id="name"
                   name="name"
@@ -150,12 +101,12 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20"
+                  className="rounded-none border-brand-plum/40 bg-white focus:border-brand-plum"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-gray-700">Adresă de email</Label>
+                <Label htmlFor="email" className="text-brand-ink">Adresă de email</Label>
                 <Input
                   id="email"
                   name="email"
@@ -165,12 +116,12 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20"
+                  className="rounded-none border-brand-plum/40 bg-white focus:border-brand-plum"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="subject" className="text-gray-700">Subiect</Label>
+                <Label htmlFor="subject" className="text-brand-ink">Subiect</Label>
                 <Input
                   id="subject"
                   name="subject"
@@ -179,12 +130,12 @@ export default function Contact() {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20"
+                  className="rounded-none border-brand-plum/40 bg-white focus:border-brand-plum"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="message" className="text-gray-700">Mesaj</Label>
+                <Label htmlFor="message" className="text-brand-ink">Mesaj</Label>
                 <Textarea
                   id="message"
                   name="message"
@@ -192,14 +143,14 @@ export default function Contact() {
                   maxLength={4000}
                   value={formData.message}
                   onChange={handleChange}
-                  className="min-h-[140px] bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20 resize-none"
+                  className="min-h-[140px] rounded-none border-brand-plum/40 bg-white focus:border-brand-plum resize-none"
                 />
               </div>
 
               <Button 
                 type="submit" 
                 disabled={loading} 
-                className="w-full bg-[#1a0b2e] hover:bg-[#2d1b4e] text-white font-semibold py-6 text-lg transition-all duration-300 shadow-lg"
+                className="h-12 w-full rounded-none bg-brand-plum text-base font-semibold text-white hover:bg-brand-ink"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">
@@ -212,9 +163,21 @@ export default function Contact() {
                 )}
               </Button>
             </form>
-          </CardContent>
-        </Card>
-
+        </div>
+        <dl className="h-fit border-t-[10px] border-brand-plum text-lg">
+          <div className="border-b border-brand-plum/25 py-5">
+            <dt className="font-semibold text-brand-plum">Email</dt>
+            <dd><a href="mailto:contact@think-up.academy" className="underline underline-offset-4">contact@think-up.academy</a></dd>
+          </div>
+          <div className="border-b border-brand-plum/25 py-5">
+            <dt className="font-semibold text-brand-plum">Telefon</dt>
+            <dd>+40 747 045 744, luni–vineri, 9:00–17:00</dd>
+          </div>
+          <div className="border-b border-brand-plum/25 py-5">
+            <dt className="font-semibold text-brand-plum">Adresă</dt>
+            <dd>Aleea Băișoara 2a, Cluj-Napoca 400394, România</dd>
+          </div>
+        </dl>
       </div>
     </div>
   );

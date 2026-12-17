@@ -1,23 +1,13 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import PageHeader from "@/components/PageHeader";
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen bg-[#1a0b2e] pt-24 pb-12 px-4 md:px-8 font-sans">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div className="text-center space-y-4 mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Politica de <span className="font-serif italic text-purple-300">confidențialitate</span>
-          </h1>
-          <p className="text-purple-100/70 text-lg max-w-2xl mx-auto">
-            Cum colectăm, folosim și protejăm datele tale.
-          </p>
-        </div>
-
-        <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white">1. Informațiile pe care le colectăm</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
+    <div className="bg-white text-brand-ink">
+      <PageHeader title="Politica de confidențialitate">Cum colectăm, folosim și protejăm datele tale.</PageHeader>
+      <div className="mx-auto max-w-3xl px-6 py-16">
+        <section className="border-t border-brand-plum/25 py-10">
+          <h2 className="mb-4 text-2xl font-semibold text-brand-plum">1. Informațiile pe care le colectăm</h2>
+          <div className="space-y-4 text-lg leading-relaxed">
             <p>
               Colectăm informațiile pe care ni le oferi voluntar atunci când:
             </p>
@@ -30,14 +20,12 @@ export default function Privacy() {
             <p>
               Aceste informații pot include numele, adresa de email, numărul de telefon, parcursul educațional și alte detalii relevante pentru aplicația sau solicitarea ta.
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white">2. Cum folosim informațiile</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
+        <section className="border-t border-brand-plum/25 py-10">
+          <h2 className="mb-4 text-2xl font-semibold text-brand-plum">2. Cum folosim informațiile</h2>
+          <div className="space-y-4 text-lg leading-relaxed">
             <p>
               Folosim informațiile colectate pentru a:
             </p>
@@ -47,43 +35,37 @@ export default function Privacy() {
                 <li>Îmbunătăți serviciile educaționale și funcționarea site-ului.</li>
                 <li>Răspunde întrebărilor și solicitărilor tale.</li>
             </ul>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white">3. Securitatea datelor</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
+        <section className="border-t border-brand-plum/25 py-10">
+          <h2 className="mb-4 text-2xl font-semibold text-brand-plum">3. Securitatea datelor</h2>
+          <div className="space-y-4 text-lg leading-relaxed">
             <p>
               Aplicăm măsuri rezonabile de securitate pentru a proteja informațiile tale personale împotriva accesului, modificării, divulgării sau distrugerii neautorizate. Totuși, nicio metodă de transmitere prin internet nu este 100% sigură și nu putem garanta securitate absolută.
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white">4. Servicii terțe</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
+        <section className="border-t border-brand-plum/25 py-10">
+          <h2 className="mb-4 text-2xl font-semibold text-brand-plum">4. Servicii terțe</h2>
+          <div className="space-y-4 text-lg leading-relaxed">
             <p>
               Putem folosi servicii terțe (de exemplu Supabase pentru baza de date sau instrumente de analiză) care prelucrează date în numele nostru. Acești furnizori sunt obligați prin acorduri de confidențialitate și nu pot folosi datele tale în alte scopuri.
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card className="border-0 shadow-lg bg-white/5 backdrop-blur-sm text-purple-100">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white">5. Drepturile tale</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-purple-100/80 leading-relaxed">
+        <section className="border-t border-brand-plum/25 py-10">
+          <h2 className="mb-4 text-2xl font-semibold text-brand-plum">5. Drepturile tale</h2>
+          <div className="space-y-4 text-lg leading-relaxed">
             <p>
-              Ai dreptul să ceri accesul la datele tale personale deținute de noi, corectarea sau ștergerea lor. Pentru a exercita aceste drepturi, scrie-ne la <a href="mailto:contact@think-up.academy" className="text-purple-300 hover:text-white transition-colors">contact@think-up.academy</a>.
+              Ai dreptul să ceri accesul la datele tale personale deținute de noi, corectarea sau ștergerea lor. Pentru a exercita aceste drepturi, scrie-ne la <a href="mailto:contact@think-up.academy" className="text-brand-mauve hover:text-brand-plum transition-colors">contact@think-up.academy</a>.
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <div className="text-center text-purple-200/40 text-sm mt-12">
+        <div className="text-center text-brand-mauve text-sm mt-12">
             Ultima actualizare: 17 decembrie 2026
         </div>
       </div>

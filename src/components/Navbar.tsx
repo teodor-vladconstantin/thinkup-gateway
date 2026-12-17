@@ -72,7 +72,7 @@ export default function Navbar() {
 
           {/* Mobile Toggle */}
           <button
-            className="lg:hidden relative p-3 text-white transition-all duration-300 hover:text-purple-300 hover:bg-purple-500/20 rounded-xl border border-white/10 hover:border-purple-500/30"
+            className="lg:hidden relative p-3 text-white transition-all duration-300 hover:text-brand-lilac hover:bg-brand-mauve rounded-xl border border-white/10 hover:border-brand-lilac"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Închide meniul" : "Deschide meniul"}
           >
@@ -109,7 +109,7 @@ export default function Navbar() {
                     "block px-4 py-3 rounded-lg transition-all duration-200",
                     l.to === "/partners"
                       ? "bg-brand-mauve text-white"
-                      : "text-white bg-white/5 hover:bg-purple-500/20"
+                      : "text-white bg-white/5 hover:bg-brand-mauve"
                   )}
                 >
                   {l.label}

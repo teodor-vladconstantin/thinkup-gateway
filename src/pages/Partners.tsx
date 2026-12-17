@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2, ExternalLink } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PartnerLogos from "@/components/PartnerLogos";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent } from "@/components/ui/card";
 
 interface Partner {
   id: string;
@@ -46,83 +47,40 @@ export default function Partners() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#1a0b2e] flex flex-col pt-32 pb-16 px-4 font-sans text-white">
-      <div className="container mx-auto max-w-6xl space-y-12 text-center">
-        
-        <div className="space-y-6">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            <span className="font-serif italic text-purple-300">Parteneriate</span>
-          </h1>
-          <p className="text-xl text-purple-100/70 leading-relaxed font-light max-w-2xl mx-auto">
-            Susține elevii care duc proiecte la capăt în liceele lor.
-          </p>
-        </div>
+    <div className="bg-white text-brand-ink">
+      <PageHeader title="Parteneriate">Susține elevii care duc proiecte la capăt în liceele lor.</PageHeader>
 
-        <div className="grid gap-6 text-left md:grid-cols-2">
-          {WAYS.map((way) => (
-            <article key={way.tip} className="flex flex-col rounded-xl bg-white p-8 text-slate-700">
-              <h2 className="text-xl font-bold text-slate-900">{way.title}</h2>
-              <ul className="mt-4 flex-1 list-disc space-y-2 pl-5">
-                {way.benefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-              <Link to={`/contact?tip=${way.tip}`} className="mt-6 font-semibold text-purple-700 underline-offset-4 hover:underline">
-                Scrie-ne
-              </Link>
-            </article>
-          ))}
-        </div>
-        <p className="text-sm text-purple-200/70">
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        {WAYS.map((way) => (
+          <article key={way.tip} className="grid gap-x-10 gap-y-4 border-t-2 border-brand-plum py-10 md:grid-cols-[1fr_1.3fr_auto]">
+            <h2 className="text-2xl font-semibold text-brand-plum">{way.title}</h2>
+            <ul className="space-y-2 text-lg">
+              {way.benefits.map((benefit) => (
+                <li key={benefit}>{benefit}</li>
+              ))}
+            </ul>
+            <div>
+              <Link to={`/contact?tip=${way.tip}`} className="inline-block bg-brand-plum px-7 py-3 font-semibold text-white hover:bg-brand-ink">Scrie-ne</Link>
+            </div>
+          </article>
+        ))}
+        <p className="border-t border-brand-plum/25 pt-6 text-brand-ink/70">
           Sponsorii nu primesc date personale ale elevilor. Temele propuse sunt aprobate de ThinkUp.
         </p>
+      </section>
 
-        <h2 className="pt-8 text-2xl font-bold">Partenerii noștri</h2>
-
-        {loading ? (
-          <div className="flex justify-center items-center py-24">
-            <Loader2 className="h-10 w-10 animate-spin text-purple-400" />
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {partners.length > 0 ? (
-              partners.map((partner) => (
-                <a 
-                  key={partner.id} 
-                  href={partner.website_url || "#"} 
-                  target={partner.website_url ? "_blank" : "_self"}
-                  rel="noopener noreferrer"
-                  className="group block h-full"
-                >
-                  <Card className="bg-white border-0 overflow-hidden hover:translate-y-[-4px] transition-all duration-300 h-48 flex items-center justify-center relative shadow-lg rounded-xl">
-                    <CardContent className="p-6 flex items-center justify-center w-full h-full">
-                      {partner.logo_url ? (
-                        <img 
-                          src={partner.logo_url} 
-                          alt={partner.name} 
-                          className="max-h-24 max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-500 opacity-70 group-hover:opacity-100"
-                        />
-                      ) : (
-                        <span className="text-xl font-bold text-slate-700 font-serif italic text-center">
-                          {partner.name}
-                        </span>
-                      )}
-                      {partner.website_url && (
-                        <ExternalLink className="absolute top-3 right-3 w-4 h-4 text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity" />
-                      )}
-                    </CardContent>
-                  </Card>
-                </a>
-              ))
-            ) : (
-              <div className="col-span-full py-20 text-purple-200/40 text-lg">
-                Lista de parteneri va apărea aici.
-              </div>
-            )}
-          </div>
-        )}
-
-      </div>
+      <section className="bg-brand-mist py-16">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-8 text-2xl font-semibold text-brand-plum">Partenerii noștri</h2>
+          {loading ? (
+            <Loader2 className="h-8 w-8 animate-spin text-brand-mauve" />
+          ) : partners.length ? (
+            <PartnerLogos partners={partners} />
+          ) : (
+            <p>Lista de parteneri va apărea aici.</p>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

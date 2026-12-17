@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -18,80 +18,37 @@ export default function BlogPost() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#1a0b2e] pt-32 pb-20 px-4">
-        <div className="max-w-3xl mx-auto space-y-8 bg-white rounded-2xl p-8 shadow-xl">
-          <Skeleton className="h-8 w-3/4" />
-          <Skeleton className="h-96 w-full rounded-xl" />
-          <div className="space-y-4">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-          </div>
-        </div>
+      <div className="min-h-screen bg-white px-6 py-40">
+        <Skeleton className="mx-auto h-96 max-w-3xl" />
       </div>
     );
   }
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#1a0b2e] flex items-center justify-center p-4">
-        <div className="bg-white rounded-xl p-12 text-center max-w-md w-full shadow-2xl">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Articol negăsit</h1>
-          <p className="text-gray-500 mb-8">Articolul căutat nu există sau a fost șters.</p>
-          <Link to="/blog" className="text-purple-600 hover:text-purple-800 font-semibold hover:underline">
-            ← Înapoi la blog
-          </Link>
+      <div className="bg-white text-brand-ink">
+        <PageHeader title="Articol negăsit" />
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="mb-8 text-lg">Articolul căutat nu există sau a fost șters.</p>
+          <Link to="/blog" className="inline-block bg-brand-plum px-7 py-3 font-semibold text-white hover:bg-brand-ink">Înapoi la blog</Link>
         </div>
       </div>
     );
   }
 
   return (
-    <article className="min-h-screen bg-[#1a0b2e] font-sans">
-      {/* Hero Header */}
-      <div className="relative pt-32 pb-32 px-4 bg-gradient-to-b from-purple-900/20 to-transparent">
-        <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-purple-300 hover:text-white transition-colors mb-6 text-sm font-medium tracking-wide uppercase">
-            <ArrowLeft className="h-4 w-4" /> Înapoi la blog
-          </Link>
-          
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
-            {post.title}
-          </h1>
-          
-          <div className="flex items-center justify-center gap-6 text-purple-200/60 text-sm">
-            <span className="flex items-center gap-2">
-              <Calendar className="h-4 w-4" />
-              {new Date(post.created_at).toLocaleDateString("ro-RO", { year: "numeric", month: "long", day: "numeric" })}
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4" />
-              5 min de citit
-            </span>
-          </div>
+    <article className="bg-white text-brand-ink">
+      <PageHeader title={post.title}>
+        {new Date(post.created_at).toLocaleDateString("ro-RO", { year: "numeric", month: "long", day: "numeric" })}
+      </PageHeader>
+      <div className="mx-auto max-w-3xl px-6 py-16">
+        {post.cover_image_url && <img src={post.cover_image_url} alt="" className="mb-10 w-full" />}
+        <div className="prose prose-lg max-w-none whitespace-pre-line prose-headings:text-brand-plum prose-a:text-brand-mauve">
+          {post.content}
         </div>
-      </div>
-
-      {/* Content Card */}
-      <div className="px-4 pb-20 -mt-20 relative z-10">
-        <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
-          {post.cover_image_url && (
-            <div className="w-full aspect-video relative">
-              <img 
-                src={post.cover_image_url} 
-                alt={post.title} 
-                className="absolute inset-0 w-full h-full object-cover" 
-              />
-            </div>
-          )}
-          
-          <div className="p-8 md:p-12 lg:p-16">
-            <div className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-600 prose-a:text-purple-600 prose-a:no-underline hover:prose-a:text-purple-800 prose-img:rounded-xl">
-              {post.content}
-            </div>
-          </div>
-        </div>
+        <Link to="/blog" className="mt-12 inline-block font-semibold text-brand-plum underline underline-offset-4">
+          Înapoi la blog
+        </Link>
       </div>
     </article>
   );

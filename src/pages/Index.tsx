@@ -1,3 +1,4 @@
+import PartnerLogos from "@/components/PartnerLogos";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import Beam from "@/components/Beam";
@@ -75,18 +76,8 @@ export default function Index() {
       {!!partners?.length && (
         <section className="bg-brand-mist py-16">
           <div className="mx-auto max-w-6xl px-6">
-            <h2 className="text-2xl font-semibold text-brand-plum">Lucrăm alături de</h2>
-            <ul className="mt-8 flex flex-wrap items-center gap-x-14 gap-y-8">
-              {partners.map((partner) => (
-                <li key={partner.id}>
-                  {partner.logo_url ? (
-                    <img src={partner.logo_url} alt={partner.name} className="h-16 w-auto object-contain mix-blend-multiply" />
-                  ) : (
-                    <span className="font-semibold">{partner.name}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <h2 className="mb-8 text-2xl font-semibold text-brand-plum">Lucrăm alături de</h2>
+            <PartnerLogos partners={partners} />
           </div>
         </section>
       )}

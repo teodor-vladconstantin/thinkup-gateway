@@ -49,7 +49,7 @@ export default function Footer() {
                 <p><a href="mailto:contact@think-up.academy" className="hover:text-white transition-colors">contact@think-up.academy</a></p>
              </div>
              <div className="flex gap-4 pt-2">
-                <a aria-label="Instagram ThinkUp Academy" href="https://www.instagram.com/thinkup.academy/" target="_blank" rel="noopener noreferrer" className="bg-white/5 p-2 rounded-full hover:bg-white/10 hover:text-purple-300 transition-colors">
+                <a aria-label="Instagram ThinkUp Academy" href="https://www.instagram.com/thinkup.academy/" target="_blank" rel="noopener noreferrer" className="bg-white/5 p-2 rounded-full hover:bg-white/10 hover:text-brand-lilac transition-colors">
                   <Instagram className="w-4 h-4" />
                 </a>
              </div>

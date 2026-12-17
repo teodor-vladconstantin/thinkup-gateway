@@ -58,13 +58,13 @@ export default function AnnouncementBanner({
       {visible.map((campaign) => (
         <div
           key={campaign.slug}
-          className="relative h-11 w-full bg-purple-600 text-white text-sm font-medium flex items-center justify-center gap-3 px-4"
+          className="relative h-11 w-full bg-brand-ink text-white text-sm font-medium flex items-center justify-center gap-3 px-4"
         >
           <Link
             to={`/aplica/${campaign.slug}`}
             className="flex items-center gap-2 hover:underline underline-offset-2"
           >
-            <span>🎉 {BANNER_TEXT[campaign.type]}</span>
+            <span>{BANNER_TEXT[campaign.type]}</span>
             <span className="inline-flex items-center gap-1 font-semibold">
               Aplică acum <ArrowRight className="h-3.5 w-3.5" />
             </span>

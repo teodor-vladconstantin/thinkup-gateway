@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
-import Beam from "@/components/Beam";
+import PageHeader from "@/components/PageHeader";
 import type { Tables } from "@/integrations/supabase/types";
 
 const GRID = "grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3";
@@ -74,11 +74,7 @@ export default function Departments() {
 
   return (
     <div className="bg-white">
-      <header className="overflow-hidden bg-brand-plum bg-[url('/waves.svg')] bg-cover pb-20 pt-36 md:pb-28">
-        <Beam>
-          <h1 className="text-4xl font-bold text-brand-plum md:text-7xl">Oamenii ThinkUp</h1>
-        </Beam>
-      </header>
+      <PageHeader title="Oamenii ThinkUp" />
 
       <div className="mx-auto max-w-6xl px-6">
         {isLoading && <Skeleton className="my-20 h-96" />}

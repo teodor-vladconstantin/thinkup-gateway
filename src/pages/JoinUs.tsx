@@ -1,9 +1,7 @@
+import PageHeader from '@/components/PageHeader';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { fetchPublishedCampaigns } from '@/lib/recruitment';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
 import { campaignTypeLabels } from '@/types/recruitment';
 
 export default function JoinUs() {
@@ -13,44 +11,29 @@ export default function JoinUs() {
   });
 
   return (
-    <div className="min-h-screen bg-[#1a0b2e] flex flex-col justify-center items-center py-24 px-4 font-sans">
-      <div className="w-full max-w-3xl space-y-10">
-        <div className="text-center space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Alătură-te <span className="font-serif italic text-purple-300">Academiei</span>
-          </h1>
-          <p className="text-purple-100/70 text-lg">Alege campania de recrutare la care vrei să aplici.</p>
-        </div>
-
+    <div className="bg-white text-brand-ink">
+      <PageHeader title="Alătură-te Academiei">Alege campania de recrutare la care vrei să aplici.</PageHeader>
+      <div className="mx-auto max-w-6xl px-6 py-20">
         {isLoading ? (
-          <p className="text-center text-purple-100/70">Se încarcă...</p>
+          <p>Se încarcă...</p>
         ) : !campaigns?.length ? (
-          <Card className="overflow-hidden rounded-2xl border-0 bg-white shadow-2xl">
-            <CardContent className="p-10 text-center text-gray-600">
-              Nu există recrutări deschise momentan. Revino mai târziu pentru o nouă deschidere.
-            </CardContent>
-          </Card>
+          <>
+            <p className="mb-8 max-w-2xl text-xl leading-relaxed">
+              Nu există recrutări deschise momentan. Scrie-ne și îți răspundem când se deschide următoarea.
+            </p>
+            <Link to="/contact?tip=volunteering" className="inline-block bg-brand-plum px-7 py-3 font-semibold text-white hover:bg-brand-ink">Scrie-ne</Link>
+          </>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2">
-            {campaigns.map((campaign) => (
-              <Card key={campaign.id} className="overflow-hidden rounded-2xl border-0 bg-white shadow-2xl">
-                <CardHeader>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-purple-500">
-                    {campaignTypeLabels[campaign.type]}
-                  </p>
-                  <CardTitle className="text-xl text-purple-900">{campaign.title}</CardTitle>
-                  {campaign.description && <CardDescription>{campaign.description}</CardDescription>}
-                </CardHeader>
-                <CardContent>
-                  <Button asChild className="w-full bg-[#1a0b2e] text-white hover:bg-[#2d1b4e]">
-                    <Link to={`/aplica/${campaign.slug}`} className="flex items-center justify-center gap-2">
-                      Aplică acum <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          campaigns.map((campaign) => (
+            <article key={campaign.id} className="grid items-start gap-x-10 gap-y-4 border-t-2 border-brand-plum py-10 md:grid-cols-[1fr_1.3fr_auto]">
+              <div>
+                <h2 className="text-2xl font-semibold text-brand-plum">{campaign.title}</h2>
+                <p className="mt-1 text-brand-ink/70">{campaignTypeLabels[campaign.type]}</p>
+              </div>
+              <p className="text-lg leading-relaxed">{campaign.description}</p>
+              <Link to={`/aplica/${campaign.slug}`} className="inline-block bg-brand-plum px-7 py-3 font-semibold text-white hover:bg-brand-ink">Aplică acum</Link>
+            </article>
+          ))
         )}
       </div>
     </div>

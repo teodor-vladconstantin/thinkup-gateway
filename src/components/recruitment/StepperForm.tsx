@@ -47,7 +47,7 @@ export default function StepperForm({ steps, onSubmit, submitLabel = 'Trimite', 
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
             <div
-              className="h-full rounded-full bg-purple-500 transition-all"
+              className="h-full rounded-full bg-brand-plum transition-all"
               style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }}
             />
           </div>
@@ -62,7 +62,7 @@ export default function StepperForm({ steps, onSubmit, submitLabel = 'Trimite', 
           variant="outline"
           onClick={goBack}
           disabled={stepIndex === 0}
-          className="border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900"
+          className="rounded-none border-brand-plum/40 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900"
         >
           <ArrowLeft className="mr-2 h-4 w-4" /> Înapoi
         </Button>
@@ -71,7 +71,7 @@ export default function StepperForm({ steps, onSubmit, submitLabel = 'Trimite', 
           type="button"
           onClick={goNext}
           disabled={submitting}
-          className="bg-[#1a0b2e] text-white hover:bg-[#2d1b4e]"
+          className="rounded-none bg-brand-plum text-white hover:bg-brand-ink"
         >
           {isLastStep ? (
             submitting ? (

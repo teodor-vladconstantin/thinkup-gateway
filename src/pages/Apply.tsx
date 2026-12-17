@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -7,9 +8,6 @@ import { chunk, fetchCampaignBySlug, fetchQuestions, submitApplication } from '@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import CampaignQuestionsForm, { type AnswerFiles, type AnswerValues } from '@/components/recruitment/CampaignQuestionsForm';
 import StepperForm, { type FormStep } from '@/components/recruitment/StepperForm';
@@ -78,18 +76,18 @@ export default function Apply() {
       content: (
         <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="applicantName" className="text-gray-700">
+            <Label htmlFor="applicantName" className="text-brand-ink">
               Nume complet <span className="text-red-500">*</span>
             </Label>
             <Input
               id="applicantName"
               value={applicantName}
               onChange={(event) => setApplicantName(event.target.value)}
-              className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20"
+              className="rounded-none border-brand-plum/40 bg-white focus:border-brand-plum"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="applicantEmail" className="text-gray-700">
+            <Label htmlFor="applicantEmail" className="text-brand-ink">
               Email <span className="text-red-500">*</span>
             </Label>
             <Input
@@ -97,17 +95,17 @@ export default function Apply() {
               type="email"
               value={applicantEmail}
               onChange={(event) => setApplicantEmail(event.target.value)}
-              className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20"
+              className="rounded-none border-brand-plum/40 bg-white focus:border-brand-plum"
             />
           </div>
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="applicantPhone" className="text-gray-700">Telefon</Label>
+            <Label htmlFor="applicantPhone" className="text-brand-ink">Telefon</Label>
             <Input
               id="applicantPhone"
               type="tel"
               value={applicantPhone}
               onChange={(event) => setApplicantPhone(event.target.value)}
-              className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20"
+              className="rounded-none border-brand-plum/40 bg-white focus:border-brand-plum"
             />
           </div>
         </div>
@@ -181,26 +179,19 @@ export default function Apply() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#1a0b2e] flex flex-col justify-center items-center py-24 px-4 font-sans">
-        <div className="w-full max-w-3xl text-center text-white space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Alătură-te <span className="font-serif italic text-purple-300">Academiei</span>
-          </h1>
-          <p className="text-purple-100/70 text-lg">Se încarcă formularul...</p>
-        </div>
+      <div className="min-h-screen bg-white">
+        <PageHeader title="Alătură-te Academiei">Se încarcă formularul...</PageHeader>
       </div>
     );
   }
 
   if (!campaign) {
     return (
-      <div className="min-h-screen bg-[#1a0b2e] flex flex-col justify-center items-center py-24 px-4 font-sans">
-        <div className="w-full max-w-3xl space-y-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">Campanie negăsită</h1>
-          <p className="text-purple-100/70 text-lg">Această campanie de recrutare nu există sau nu mai este disponibilă.</p>
-          <Button asChild className="bg-white text-purple-900 hover:bg-purple-100">
-            <Link to="/join-us">Vezi campaniile deschise</Link>
-          </Button>
+      <div className="bg-white text-brand-ink">
+        <PageHeader title="Campanie negăsită" />
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="mb-8 text-lg">Această campanie de recrutare nu există sau nu mai este disponibilă.</p>
+          <Link to="/join-us" className="inline-block bg-brand-plum px-7 py-3 font-semibold text-white hover:bg-brand-ink">Vezi campaniile deschise</Link>
         </div>
       </div>
     );
@@ -214,39 +205,25 @@ export default function Apply() {
         : 'Această campanie de recrutare nu este momentan disponibilă.';
 
     return (
-      <div className="min-h-screen bg-[#1a0b2e] flex flex-col justify-center items-center py-24 px-4 font-sans">
-        <div className="w-full max-w-3xl space-y-8">
-          <div className="text-center space-y-4">
-            <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">{campaign.title}</h1>
-          </div>
-          <Alert className="border-amber-200 bg-amber-50 text-amber-950">
-            <AlertCircle className="h-4 w-4 text-amber-600" />
-            <AlertTitle>Recrutarea este momentan închisă</AlertTitle>
-            <AlertDescription>{message}</AlertDescription>
-          </Alert>
+      <div className="bg-white text-brand-ink">
+        <PageHeader title={campaign.title} />
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <h2 className="mb-3 text-2xl font-semibold text-brand-plum">Recrutarea este momentan închisă</h2>
+          <p className="mb-8 text-lg">{message}</p>
+          <Link to="/join-us" className="inline-block bg-brand-plum px-7 py-3 font-semibold text-white hover:bg-brand-ink">Vezi campaniile deschise</Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#1a0b2e] flex flex-col justify-center items-center py-24 px-4 font-sans">
-      <div className="w-full max-w-3xl space-y-8">
-        <div className="text-center space-y-4">
-          <p className="text-sm uppercase tracking-widest text-purple-300">{campaignTypeLabels[campaign.type]}</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">{campaign.title}</h1>
-          {campaign.description && <p className="text-purple-100/70 text-lg">{campaign.description}</p>}
-        </div>
-
-        <Card className="overflow-hidden rounded-2xl border-0 bg-white shadow-2xl">
-          <CardHeader className="border-b border-purple-100 bg-purple-50 p-8 text-center">
-            <CardTitle className="text-2xl font-bold text-purple-900">Formular de aplicare</CardTitle>
-            <CardDescription className="text-purple-700/60">Completează toate câmpurile obligatorii.</CardDescription>
-          </CardHeader>
-
-          <CardContent className="p-8 md:p-10">
+    <div className="bg-white text-brand-ink">
+      <PageHeader title={campaign.title}>{campaign.description || campaignTypeLabels[campaign.type]}</PageHeader>
+      <div className="mx-auto max-w-3xl px-6 py-16">
+        <h2 className="text-3xl font-bold text-brand-plum">Formular de aplicare</h2>
+        <p className="mb-8 mt-2 text-brand-ink/70">Completează toate câmpurile obligatorii.</p>
             {submitted ? (
-              <div className="rounded-xl border border-green-200 bg-green-50 p-6 text-center text-green-800">
+              <div className="border border-green-200 bg-green-50 p-6 text-center text-green-800">
                 <p className="text-lg font-semibold">Aplicația a fost trimisă cu succes.</p>
                 <p className="mt-2 text-sm">Vom analiza aplicația ta pentru {campaign.title.toLowerCase()} și te vom contacta.</p>
               </div>
@@ -261,8 +238,6 @@ export default function Apply() {
                 }
               />
             )}
-          </CardContent>
-        </Card>
       </div>
     </div>
   );
