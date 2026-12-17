@@ -16,9 +16,10 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         serif: ["'Playfair Display'", "Georgia", "serif"],
-        heading: ["Montserrat", "system-ui", "sans-serif"],
+        heading: ["Poppins", "system-ui", "sans-serif"],
       },
       colors: {
+        brand: { plum: "#403762", mauve: "#685d8e", lilac: "#b0abc2", mist: "#eeecf3", ink: "#2a2442" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

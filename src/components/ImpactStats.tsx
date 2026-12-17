@@ -1,15 +1,18 @@
 import { IMPACT } from "@/lib/impact";
 
-export default function ImpactStats() {
+export default function ImpactStats({ explain }: { explain?: boolean }) {
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-5">
+    <dl className="border-t-2 border-brand-plum">
       {IMPACT.map((stat) => (
-        <div key={stat.id} className="flex flex-col-reverse bg-[#1a0b2e] px-4 py-8 text-center last:col-span-2 md:last:col-span-1">
-          <dt className="mt-2 text-sm uppercase tracking-wider text-purple-200/70">{stat.label}</dt>
-          <dd className="font-heading text-4xl font-bold text-white md:text-5xl">
+        <div key={stat.id} className="grid items-baseline gap-x-8 border-b border-brand-plum/25 py-5 md:grid-cols-[13rem_1fr]">
+          <dd className="font-heading text-5xl font-bold tabular-nums md:text-7xl">
             {stat.value}
             {stat.suffix}
           </dd>
+          <dt className="text-xl font-medium">
+            {stat.label}
+            {explain && <span className="mt-1 block text-base font-normal text-brand-plum/80">{stat.how}</span>}
+          </dt>
         </div>
       ))}
     </dl>

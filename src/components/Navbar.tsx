@@ -45,53 +45,26 @@ export default function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-[var(--banner-h,0px)] z-50 w-full transition-all duration-500",
-          scrolled
-            ? "bg-gradient-to-r from-[#1a0b2e]/95 via-[#1a0b2e]/90 to-[#1a0b2e]/95 backdrop-blur-md border-b border-purple-500/20 shadow-lg"
-            : "lg:bg-transparent bg-[#1a0b2e]/80 lg:border-transparent border-b border-white/10 backdrop-blur-sm"
+          "fixed top-[var(--banner-h,0px)] z-50 w-full transition-colors",
+          scrolled ? "bg-brand-plum shadow-md" : "bg-brand-plum lg:bg-transparent",
         )}
       >
-        <div className="w-full h-20 flex items-center justify-between px-4 sm:px-8 max-w-7xl mx-auto">
+        <div className="w-full h-20 flex items-center justify-between px-4 sm:px-8 max-w-6xl mx-auto">
           
-          {/* Left Links (Desktop) */}
-          <div className="hidden lg:flex items-center justify-start flex-1 gap-8">
-            {leftLinks.map((l) => (
-              <Link 
+          <Link to="/">
+            <img src="/logos/logo-dark.png" alt="ThinkUp Academy" className="h-10 w-auto" />
+          </Link>
+
+          <div className="hidden items-center gap-7 lg:flex">
+            {[...leftLinks, ...rightLinks].map((l) => (
+              <Link
                 key={l.to}
                 to={l.to}
-                className="group flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-white hover:text-purple-300 transition-all duration-300"
-              >
-                <l.icon className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-                {l.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Center Logo */}
-          <div className="flex-0 flex justify-center">
-            <Link to="/" className="transition-all duration-300">
-              <img 
-                src="/logos/logo-dark.png" 
-                alt="ThinkUp Logo" 
-                className="h-10 w-auto object-contain hover:brightness-110 transition-all duration-300"
-              />
-            </Link>
-          </div>
-
-          {/* Right Links (Desktop) */}
-          <div className="hidden lg:flex items-center justify-end flex-1 gap-8">
-            {rightLinks.map((l) => (
-              <Link 
-                key={l.to} 
-                to={l.to} 
                 className={cn(
-                  "flex items-center gap-2 text-sm font-medium uppercase tracking-widest transition-all duration-300",
-                  l.to === "/partners" 
-                    ? "bg-purple-600 text-white rounded-full px-4 py-2 hover:bg-purple-700" 
-                    : "text-white hover:text-purple-300"
+                  "font-medium text-white",
+                  l.to === "/partners" ? "bg-brand-lilac px-5 py-2 !text-brand-ink hover:bg-white" : "underline-offset-8 hover:underline",
                 )}
               >
-                <l.icon className={cn("w-4 h-4", l.to === "/partners" ? "opacity-90" : "opacity-70 group-hover:opacity-100 transition-opacity")} />
                 {l.label}
               </Link>
             ))}
@@ -111,22 +84,11 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Floating hamburger button - mobile only, appears on scroll */}
-      {scrolled && !open && (
-        <button
-          className="lg:hidden fixed bottom-6 right-6 z-50 p-3 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all duration-300"
-          onClick={() => setOpen(true)}
-          aria-label="Deschide meniul"
-        >
-          <Menu className="h-6 w-6" />
-        </button>
-      )}
-
       {/* Mobile Menu - OUTSIDE nav */}
       {open && (
         <>
           <div className="lg:hidden fixed inset-0 z-40 bg-black/40" onClick={() => setOpen(false)} />
-          <div className="lg:hidden fixed inset-0 z-50 bg-[#1a0b2e] overflow-y-auto overflow-x-hidden p-4 no-scrollbar">
+          <div className="lg:hidden fixed inset-0 z-50 bg-brand-plum overflow-y-auto overflow-x-hidden p-4 no-scrollbar">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <img src="/logos/logo-dark.png" alt="ThinkUp Logo" className="h-8 max-w-full" />
@@ -146,7 +108,7 @@ export default function Navbar() {
                   className={cn(
                     "block px-4 py-3 rounded-lg transition-all duration-200",
                     l.to === "/partners"
-                      ? "bg-purple-600 text-white"
+                      ? "bg-brand-mauve text-white"
                       : "text-white bg-white/5 hover:bg-purple-500/20"
                   )}
                 >

@@ -2,16 +2,17 @@ import { PROJECTS } from "@/lib/impact";
 
 export default function ProjectCards() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <ul className="border-t border-brand-plum/25">
       {PROJECTS.map((project) => (
-        <article key={project.title} className="flex flex-col rounded-xl border border-slate-200 bg-white p-8">
-          <h3 className="text-xl font-bold text-slate-900">{project.title}</h3>
-          <p className="mt-3 flex-1 leading-relaxed text-slate-600">{project.text}</p>
-          <p className="mt-6 border-t border-slate-100 pt-4 text-sm font-semibold text-purple-700">
-            {project.participants} participanți
+        <li key={project.title} className="grid gap-x-10 gap-y-3 border-b border-brand-plum/25 py-8 md:grid-cols-[1fr_1.4fr_10rem]">
+          <h3 className="text-2xl font-semibold leading-snug">{project.title}</h3>
+          <p className="leading-relaxed text-brand-ink/80">{project.text}</p>
+          <p className="md:text-right">
+            <span className="block font-heading text-3xl font-bold">{project.participants.replace("aprox. ", "~")}</span>
+            participanți
           </p>
-        </article>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

@@ -1,36 +1,31 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
-import { User, Users } from "lucide-react";
+import Beam from "@/components/Beam";
 import type { Tables } from "@/integrations/supabase/types";
 
-function MemberCard({ m, exec }: { m: Tables<"members">; exec?: boolean }) {
+const GRID = "grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3";
+
+// Member photos come from very different sources; one plum tint makes them a set.
+function Member({ m, exec }: { m: Tables<"members">; exec?: boolean }) {
   return (
-    <div className="group relative bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-      <div className="relative mb-6 mx-auto w-32 h-32">
-        <div className="absolute inset-0 bg-purple-100 rounded-full scale-95 group-hover:scale-110 transition-transform duration-500" />
-        {m.photo_url ? (
+    <figure className="group">
+      <div className="relative aspect-[4/5] overflow-hidden bg-brand-lilac">
+        {m.photo_url && (
           <img
             src={m.photo_url}
-            alt={m.full_name}
-            className="relative w-full h-full rounded-full object-cover border-4 border-white shadow-sm"
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover brightness-125 grayscale transition group-hover:grayscale-0"
           />
-        ) : (
-          <div className="relative w-full h-full rounded-full bg-slate-100 flex items-center justify-center border-4 border-white shadow-sm text-slate-400">
-            <User className="h-12 w-12" />
-          </div>
         )}
+        <div className="absolute inset-0 bg-brand-lilac opacity-60 mix-blend-multiply transition-opacity group-hover:opacity-0" />
       </div>
-
-      <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-purple-700 transition-colors">
-        {m.full_name}
-      </h3>
-      <p className="text-sm font-medium text-purple-600 uppercase tracking-wider mb-4">
-        {exec ? m.exec_role ?? m.role : m.role}
-      </p>
-
-      <div className="w-12 h-1 bg-purple-100 mx-auto rounded-full group-hover:w-24 group-hover:bg-purple-300 transition-all duration-300" />
-    </div>
+      <figcaption className="mt-3">
+        <p className="font-heading text-lg font-semibold leading-snug text-brand-plum">{m.full_name}</p>
+        <p className="mt-1 text-sm text-brand-ink/70">{exec ? m.exec_role ?? m.role : m.role}</p>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -80,81 +75,45 @@ export default function Departments() {
   }));
 
   return (
-    <div className="min-h-screen bg-[#1a0b2e] font-sans">
-      <div className="pt-32 pb-20 px-4 relative">
-        <div className="max-w-7xl mx-auto">
-          <header className="text-center mb-20 space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
-              Departamentele{" "}
-              <span className="font-serif italic text-purple-300">
-                ThinkUp Academy
-              </span>
-            </h1>
-            <p className="text-purple-100/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
-              Oamenii din spatele proiectelor, pe departamente.
-            </p>
-          </header>
+    <div className="bg-white">
+      <header className="overflow-hidden bg-brand-plum bg-[url('/waves.svg')] bg-cover pb-20 pt-36 md:pb-28">
+        <Beam>
+          <h1 className="text-4xl font-bold text-brand-plum md:text-7xl">Oamenii ThinkUp</h1>
+        </Beam>
+      </header>
 
-          {isLoading ? (
-            <div className="space-y-16">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="space-y-8">
-                  <Skeleton className="h-10 w-64 bg-white/10 rounded-full" />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {[...Array(4)].map((_, j) => (
-                      <Skeleton
-                        key={j}
-                        className="h-80 rounded-2xl bg-white/5"
-                      />
+      <div className="mx-auto max-w-6xl px-6">
+        {isLoading && <Skeleton className="my-20 h-96" />}
+        {grouped?.map((dept) => (
+          <section key={dept.id} className="grid gap-10 border-b border-brand-plum/25 py-16 md:grid-cols-[14rem_1fr] md:py-24">
+            <h2 className="self-start text-3xl font-bold text-brand-plum md:sticky md:top-32">{dept.name}</h2>
+            <div>
+              {dept.members.length > 0 ? (
+                <div className={GRID}>
+                  {dept.members.map((m) => (
+                    <Member key={m.id} m={m} exec={isExec(dept.name)} />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-brand-ink/70">Încă nu există membri în acest departament.</p>
+              )}
+
+              {dept.alumni.length > 0 && (
+                <div className="mt-14">
+                  <h3 className="mb-4 text-xl font-semibold text-brand-plum">Alumni</h3>
+                  <ul className="grid gap-x-10 md:grid-cols-2">
+                    {dept.alumni.map((m) => (
+                      <li key={m.id} className="flex justify-between gap-4 border-b border-brand-plum/15 py-2 text-brand-ink">
+                        <span>{m.full_name}</span>
+                        <span className="text-brand-ink/60">{m.role}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
-              ))}
+              )}
             </div>
-          ) : (
-            <div className="space-y-24">
-              {grouped?.map((dept) => (
-                <div key={dept.id} className="scroll-mt-32">
-                  <div className="flex items-center gap-4 mb-10 border-b border-white/10 pb-4">
-                    <div className="p-3 bg-purple-500/20 rounded-xl">
-                      <Users className="w-6 h-6 text-purple-300" />
-                    </div>
-                    <h2 className="text-3xl font-bold text-white tracking-wide">
-                      {dept.name}
-                    </h2>
-                  </div>
-
-                  {dept.members.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                      {dept.members.map((m) => (
-                        <MemberCard key={m.id} m={m} exec={isExec(dept.name)} />
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="bg-white/5 border border-dashed border-white/10 rounded-2xl p-12 text-center backdrop-blur-sm">
-                      <p className="text-purple-200/60 text-lg">
-                        Încă nu există membri în acest departament.
-                      </p>
-                    </div>
-                  )}
-
-                  {dept.alumni.length > 0 && (
-                    <div className="mt-16">
-                      <h3 className="text-2xl font-semibold text-purple-200 mb-8">
-                        Alumni
-                      </h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                        {dept.alumni.map((m) => (
-                          <MemberCard key={m.id} m={m} />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+          </section>
+        ))}
       </div>
     </div>
   );

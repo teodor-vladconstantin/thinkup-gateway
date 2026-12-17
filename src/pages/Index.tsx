@@ -1,16 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Beam from "@/components/Beam";
 import ImpactStats from "@/components/ImpactStats";
 import ProjectCards from "@/components/ProjectCards";
 import { supabase } from "@/integrations/supabase/client";
-
-const PILLARS = [
-  { title: "Creează", text: "Ideile capătă direcție și scop. Prin gândire ghidată, conceptele brute devin inițiative originale." },
-  { title: "Implementează", text: "Cu structură, strategie și sprijin constant, fiecare concept devine un proiect cu schimbări vizibile în comunitate." },
-  { title: "Exprimă", text: "Fiecare proiect devine o poveste spusă cu încredere, care inspiră și rămâne după eveniment." },
-];
 
 const STEPS = [
   { title: "Challenge cu temă", text: "În fiecare an stabilim challenge-uri cu o temă centrală." },
@@ -33,81 +26,63 @@ export default function Index() {
   });
 
   return (
-    <div className="bg-[#1a0b2e]">
-      <section className="container mx-auto px-4 pb-16 pt-32 md:px-6 md:pt-40">
-        <h1 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
-          Elevii au idei. Noi îi ajutăm să <span className="font-serif italic text-purple-300">le ducă la capăt.</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-purple-100/80">
-          ThinkUp Academy sprijină liceeni să conceapă și să conducă proiecte de educație non-formală în școlile și
-          comunitățile lor.
-        </p>
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Button asChild size="lg" className="bg-white font-semibold text-[#1a0b2e] hover:bg-purple-50">
-            <Link to="/join-us">
-              Înscrie-te <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
-            <Link to="/partners">Devino partener</Link>
-          </Button>
-        </div>
-      </section>
-
-      <section className="container mx-auto px-4 pb-20 md:px-6" aria-label="ThinkUp în cifre">
-        <ImpactStats />
-        <p className="mt-4 text-right">
-          <Link to="/impact" className="text-sm text-purple-300 underline-offset-4 hover:underline">
-            Cum calculăm cifrele
-          </Link>
-        </p>
-      </section>
-
-      <section className="bg-white py-20">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">Cum lucrăm</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3">
-            {PILLARS.map((pillar) => (
-              <div key={pillar.title} className="border-t-2 border-purple-600 pt-6">
-                <h3 className="font-serif text-2xl italic text-slate-900">{pillar.title}</h3>
-                <p className="mt-3 leading-relaxed text-slate-600">{pillar.text}</p>
-              </div>
-            ))}
+    <div className="bg-white text-brand-ink">
+      <section className="overflow-hidden bg-brand-plum bg-[url('/waves.svg')] bg-cover pb-16 pt-36 text-white md:pb-24 md:pt-44">
+        <Beam>
+          <h1 className="text-balance text-4xl font-bold leading-[1.15] text-brand-plum md:text-6xl">
+            Elevii au idei. Noi îi ajutăm să le ducă la capăt.
+          </h1>
+        </Beam>
+        <div className="mx-auto mt-16 flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-xl text-lg leading-relaxed">
+            ThinkUp Academy sprijină liceeni să conceapă și să conducă proiecte de educație non-formală în școlile și
+            comunitățile lor.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/join-us" className="bg-white px-7 py-3 font-semibold text-brand-plum hover:bg-brand-mist">Înscrie-te</Link>
+            <Link to="/partners" className="border-2 border-white px-7 py-3 font-semibold hover:bg-white hover:text-brand-plum">Devino partener</Link>
           </div>
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-20 md:px-6">
-        <h2 className="text-3xl font-bold text-white md:text-4xl">Programul anual</h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="border-t border-white/20 pt-6">
-              <span className="font-heading text-sm font-bold text-purple-300">0{i + 1}</span>
-              <h3 className="mt-2 text-xl font-bold text-white">{step.title}</h3>
-              <p className="mt-3 leading-relaxed text-purple-100/70">{step.text}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="mx-auto max-w-6xl px-6 py-20 text-brand-plum md:grid md:grid-cols-[1fr_1.3fr] md:gap-16 md:py-28">
+        <div className="mb-10 md:mb-0">
+          <h2 className="text-3xl font-bold md:text-5xl">Ce au făcut ambasadorii până acum</h2>
+          <Link to="/impact" className="mt-6 inline-block font-semibold underline underline-offset-4">Cum calculăm cifrele</Link>
+        </div>
+        <ImpactStats />
       </section>
 
-      <section className="bg-slate-50 py-20">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="mb-10 text-3xl font-bold text-slate-900 md:text-4xl">Proiecte ale ambasadorilor</h2>
-          <ProjectCards />
+      <section className="bg-brand-lilac py-20 text-brand-ink md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-12 text-3xl font-bold md:text-5xl">Un an în ThinkUp</h2>
+          <ol className="grid gap-10 md:grid-cols-3">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="border-t-[10px] border-brand-plum pt-5">
+                <h3 className="text-2xl font-semibold">{i + 1}. {step.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <h2 className="mb-10 text-3xl font-bold text-brand-plum md:text-5xl">Trei proiecte din licee</h2>
+        <ProjectCards />
+      </section>
+
       {!!partners?.length && (
-        <section className="bg-white py-16">
-          <div className="container mx-auto px-4 text-center md:px-6">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-slate-500">Partenerii noștri</h2>
-            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+        <section className="bg-brand-mist py-16">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 className="text-2xl font-semibold text-brand-plum">Lucrăm alături de</h2>
+            <ul className="mt-8 flex flex-wrap items-center gap-x-14 gap-y-8">
               {partners.map((partner) => (
                 <li key={partner.id}>
                   {partner.logo_url ? (
-                    <img src={partner.logo_url} alt={partner.name} className="h-12 w-auto object-contain" />
+                    <img src={partner.logo_url} alt={partner.name} className="h-16 w-auto object-contain mix-blend-multiply" />
                   ) : (
-                    <span className="font-heading font-bold text-slate-700">{partner.name}</span>
+                    <span className="font-semibold">{partner.name}</span>
                   )}
                 </li>
               ))}
@@ -116,14 +91,13 @@ export default function Index() {
         </section>
       )}
 
-      <section className="container mx-auto px-4 py-20 text-center md:px-6">
-        <h2 className="text-3xl font-bold text-white md:text-4xl">Vrei să susții următorul challenge?</h2>
-        <p className="mx-auto mt-4 max-w-xl text-purple-100/70">
-          Spune-ne cum ai vrea să te implici și revenim cu detalii.
-        </p>
-        <Button asChild size="lg" className="mt-8 bg-white font-semibold text-[#1a0b2e] hover:bg-purple-50">
-          <Link to="/contact?tip=sponsorship">Vorbește cu noi</Link>
-        </Button>
+      <section className="bg-brand-plum bg-[url('/waves.svg')] bg-cover py-20 text-white md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">Vrei să susții următorul challenge?</h2>
+          <Link to="/contact?tip=sponsorship" className="mt-8 inline-block bg-brand-lilac px-7 py-3 font-semibold text-brand-ink hover:bg-white">
+            Vorbește cu noi
+          </Link>
+        </div>
       </section>
     </div>
   );
