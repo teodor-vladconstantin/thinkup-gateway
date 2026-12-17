@@ -6,20 +6,18 @@ import type { Tables } from "@/integrations/supabase/types";
 
 const GRID = "grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3";
 
-// Member photos come from very different sources; one plum tint makes them a set.
 function Member({ m, exec }: { m: Tables<"members">; exec?: boolean }) {
   return (
-    <figure className="group">
+    <figure>
       <div className="relative aspect-[4/5] overflow-hidden bg-brand-lilac">
         {m.photo_url && (
           <img
             src={m.photo_url}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover brightness-125 grayscale transition group-hover:grayscale-0"
+            className="h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-brand-lilac opacity-60 mix-blend-multiply transition-opacity group-hover:opacity-0" />
       </div>
       <figcaption className="mt-3">
         <p className="font-heading text-lg font-semibold leading-snug text-brand-plum">{m.full_name}</p>
