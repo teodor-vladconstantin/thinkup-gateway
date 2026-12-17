@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Handshake, Loader2, ExternalLink } from "lucide-react";
+import { Loader2, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -10,6 +10,13 @@ interface Partner {
   logo_url: string | null;
   website_url: string | null;
 }
+
+const WAYS = [
+  { tip: "challenge", title: "Sponsor de challenge", benefits: ["Numele și logo-ul pe ediție și pe materiale", "Propui tema challenge-ului", "Loc în juriu", "Raport de impact după ediție"] },
+  { tip: "sponsorship", title: "Sponsor anual", benefits: ["Logo pe site", "Mențiune la evenimente", "Raport anual de impact"] },
+  { tip: "institution", title: "Partener educațional sau în natură", benefits: ["Logo pe site", "Ateliere pentru ambasadori", "Mentorat pentru ambasadori"] },
+  { tip: "media", title: "Partener media", benefits: ["Acces la poveștile proiectelor", "Contact pentru interviuri"] },
+];
 
 export default function Partners() {
   const [partners, setPartners] = useState<Partner[]>([]);
@@ -43,18 +50,34 @@ export default function Partners() {
       <div className="container mx-auto max-w-6xl space-y-12 text-center">
         
         <div className="space-y-6">
-          <div className="bg-purple-500/10 p-4 rounded-full inline-block backdrop-blur-sm border border-purple-500/20 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
-            <Handshake className="w-10 h-10 text-purple-300" />
-          </div>
-          
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Our <span className="font-serif italic text-purple-300">Partners</span>
+            <span className="font-serif italic text-purple-300">Parteneriate</span>
           </h1>
-          
-          <p className="text-xl text-purple-100/60 leading-relaxed font-light max-w-2xl mx-auto">
-            We collaborate with leading institutions and organizations to provide exceptional opportunities for our students.
+          <p className="text-xl text-purple-100/70 leading-relaxed font-light max-w-2xl mx-auto">
+            Susține elevii care duc proiecte la capăt în liceele lor.
           </p>
         </div>
+
+        <div className="grid gap-6 text-left md:grid-cols-2">
+          {WAYS.map((way) => (
+            <article key={way.tip} className="flex flex-col rounded-xl bg-white p-8 text-slate-700">
+              <h2 className="text-xl font-bold text-slate-900">{way.title}</h2>
+              <ul className="mt-4 flex-1 list-disc space-y-2 pl-5">
+                {way.benefits.map((benefit) => (
+                  <li key={benefit}>{benefit}</li>
+                ))}
+              </ul>
+              <Link to={`/contact?tip=${way.tip}`} className="mt-6 font-semibold text-purple-700 underline-offset-4 hover:underline">
+                Scrie-ne
+              </Link>
+            </article>
+          ))}
+        </div>
+        <p className="text-sm text-purple-200/70">
+          Sponsorii nu primesc date personale ale elevilor. Temele propuse sunt aprobate de ThinkUp.
+        </p>
+
+        <h2 className="pt-8 text-2xl font-bold">Partenerii noștri</h2>
 
         {loading ? (
           <div className="flex justify-center items-center py-24">
@@ -71,7 +94,7 @@ export default function Partners() {
                   rel="noopener noreferrer"
                   className="group block h-full"
                 >
-                  <Card className="bg-white border-0 overflow-hidden hover:translate-y-[-4px] transition-all duration-300 h-48 flex items-center justify-center relative shadow-lg hover:shadow-purple-500/20 rounded-xl">
+                  <Card className="bg-white border-0 overflow-hidden hover:translate-y-[-4px] transition-all duration-300 h-48 flex items-center justify-center relative shadow-lg rounded-xl">
                     <CardContent className="p-6 flex items-center justify-center w-full h-full">
                       {partner.logo_url ? (
                         <img 
@@ -93,20 +116,12 @@ export default function Partners() {
               ))
             ) : (
               <div className="col-span-full py-20 text-purple-200/40 text-lg">
-                No partners to display at the moment.
+                Lista de parteneri va apărea aici.
               </div>
             )}
           </div>
         )}
 
-        <div className="pt-12 border-t border-white/10 w-full max-w-md mx-auto">
-          <p className="text-purple-200/50 text-sm mb-6 uppercase tracking-widest">Interested in partnering?</p>
-           <Link to="/contact">
-            <button className="px-8 py-4 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-full font-bold hover:from-purple-600 hover:to-purple-700 transition-all shadow-lg hover:shadow-purple-500/30 hover:-translate-y-1">
-              Become a Partner
-            </button>
-          </Link>
-        </div>
       </div>
     </div>
   );

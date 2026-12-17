@@ -5,7 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
+import { INQUIRY_TYPES } from "@/lib/inquiries";
 import { Eye, Trash2 } from "lucide-react";
+
+const typeLabel = (value: string) => INQUIRY_TYPES.find((t) => t.value === value)?.label ?? value;
 
 export default function AdminMessages() {
   const qc = useQueryClient();
@@ -42,6 +45,7 @@ export default function AdminMessages() {
           <TableHeader className="bg-gray-50/50">
             <TableRow>
               <TableHead>Sender</TableHead>
+              <TableHead>Type</TableHead>
               <TableHead>Subject</TableHead>
               <TableHead className="w-[150px]">Date</TableHead>
               <TableHead className="text-right">Actions</TableHead>
@@ -56,6 +60,7 @@ export default function AdminMessages() {
                     <span className="text-xs text-gray-500">{m.email}</span>
                   </div>
                 </TableCell>
+                <TableCell className="text-sm text-gray-600">{typeLabel(m.type)}</TableCell>
                 <TableCell className="font-medium text-gray-700">{m.subject}</TableCell>
                 <TableCell className="text-sm text-gray-500 font-medium">
                   {new Date(m.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
@@ -74,7 +79,7 @@ export default function AdminMessages() {
             ))}
             {msgs?.length === 0 && (
               <TableRow>
-                <TableCell colSpan={4} className="h-32 text-center text-gray-500">
+                <TableCell colSpan={5} className="h-32 text-center text-gray-500">
                   No messages found.
                 </TableCell>
               </TableRow>
@@ -88,6 +93,8 @@ export default function AdminMessages() {
           {viewing && (
             <div className="space-y-2 text-sm">
               <p><strong>From:</strong> {viewing.name} ({viewing.email})</p>
+              <p><strong>Type:</strong> {typeLabel(viewing.type)}</p>
+              {viewing.organization && <p><strong>Organization:</strong> {viewing.organization}</p>}
               <p><strong>Subject:</strong> {viewing.subject}</p>
               <p><strong>Message:</strong></p>
               <p className="whitespace-pre-wrap">{viewing.message || "No message content."}</p>
