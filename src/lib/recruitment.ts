@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { submitForm } from '@/lib/submitForm';
 import type {
   Application,
   ApplicationAnswer,
@@ -145,6 +146,7 @@ export async function reorderQuestions(questions: { id: string; order_index: num
 // ---- Public submission ---------------------------------------------------------
 
 export type SubmitApplicationInput = {
+  turnstileToken: string;
   campaignId: string;
   questions: CampaignQuestion[];
   applicantName: string;
@@ -157,14 +159,13 @@ export type SubmitApplicationInput = {
 export async function submitApplication(input: SubmitApplicationInput): Promise<string> {
   const applicationId = crypto.randomUUID();
 
-  const { error: applicationError } = await supabase.from('recruitment_applications').insert({
+  await submitForm('apply', input.turnstileToken, {
     id: applicationId,
     campaign_id: input.campaignId,
     applicant_name: input.applicantName,
     applicant_email: input.applicantEmail,
     applicant_phone: input.applicantPhone || null,
   });
-  if (applicationError) throw applicationError;
 
   const answers: {
     application_id: string;

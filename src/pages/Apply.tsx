@@ -6,6 +6,7 @@ import { usePostHog } from 'posthog-js/react';
 import { z } from 'zod';
 import { chunk, fetchCampaignBySlug, fetchQuestions, submitApplication } from '@/lib/recruitment';
 import { Button } from '@/components/ui/button';
+import Turnstile from '@/components/Turnstile';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
@@ -30,6 +31,8 @@ export default function Apply() {
   const [applicantPhone, setApplicantPhone] = useState('');
   const [values, setValues] = useState<AnswerValues>({});
   const [files, setFiles] = useState<AnswerFiles>({});
+  const [token, setToken] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -148,9 +151,15 @@ export default function Apply() {
     const applicantResult = applicantSchema.safeParse({ applicantName, applicantEmail, applicantPhone });
     if (!applicantResult.success) return;
 
+    if (!token) {
+      toast({ title: 'Verificare necesară', description: 'Așteaptă verificarea de sub formular și încearcă din nou.', variant: 'destructive' });
+      return;
+    }
+
     setSubmitting(true);
     try {
       await submitApplication({
+        turnstileToken: token,
         campaignId: campaign.id,
         questions,
         applicantName: applicantResult.data.applicantName,
@@ -174,6 +183,7 @@ export default function Apply() {
       });
     } finally {
       setSubmitting(false);
+      setAttempt((n) => n + 1);
     }
   };
 
@@ -228,6 +238,7 @@ export default function Apply() {
                 <p className="mt-2 text-sm">Vom analiza aplicația ta pentru {campaign.title.toLowerCase()} și te vom contacta.</p>
               </div>
             ) : (
+              <>
               <StepperForm
                 steps={steps}
                 onSubmit={handleSubmit}
@@ -237,6 +248,10 @@ export default function Apply() {
                   toast({ title: 'Date lipsă sau invalide', description: message, variant: 'destructive' })
                 }
               />
+              <div className="mt-6">
+                <Turnstile key={attempt} onToken={setToken} />
+              </div>
+              </>
             )}
       </div>
     </div>

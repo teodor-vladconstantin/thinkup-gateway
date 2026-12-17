@@ -3,7 +3,8 @@ import PageHeader from "@/components/PageHeader";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { usePostHog } from "posthog-js/react";
-import { supabase } from "@/integrations/supabase/client";
+import Turnstile from "@/components/Turnstile";
+import { submitForm } from "@/lib/submitForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,6 +17,8 @@ export default function Contact() {
   const { toast } = useToast();
   const posthog = usePostHog();
   const [loading, setLoading] = useState(false);
+  const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({
     type: parseInquiryType(searchParams.get("tip")),
@@ -34,10 +37,11 @@ export default function Contact() {
     e.preventDefault();
     setLoading(true);
 
-    const { error } = await supabase.from("messages").insert([formData]);
+    const failed = await submitForm("contact", token, formData).then(() => false, () => true);
 
     setLoading(false);
-    if (error) {
+    setAttempt((n) => n + 1);
+    if (failed) {
       toast({
         title: "Mesajul nu a fost trimis",
         description: "Încearcă din nou sau scrie-ne la contact@think-up.academy.",
@@ -147,9 +151,11 @@ export default function Contact() {
                 />
               </div>
 
+              <Turnstile key={attempt} onToken={setToken} />
+
               <Button 
                 type="submit" 
-                disabled={loading} 
+                disabled={loading || !token} 
                 className="h-12 w-full rounded-none bg-brand-plum text-base font-semibold text-white hover:bg-brand-ink"
               >
                 {loading ? (
