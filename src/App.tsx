@@ -16,6 +16,8 @@ import Contact from "./pages/Contact";
 import Contribute from "./pages/Contribute";
 import Partners from "./pages/Partners";
 import Terms from "./pages/Terms";
+import Brand from "./pages/Brand";
+import About from "./pages/About";
 import Privacy from "./pages/Privacy";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -60,6 +62,8 @@ const App = () => (
             <Route path="/contribute" element={<Contribute />} />
             <Route path="/partners" element={<Partners />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/despre" element={<About />} />
+            <Route path="/brand" element={<Brand />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
           </Route>

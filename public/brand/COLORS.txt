@@ -1,0 +1,9 @@
+ThinkUp Academy - paleta de culori
+Plum   #403762  rgb(64, 55, 98)    culoarea principala
+Mauve  #685d8e  rgb(104, 93, 142)  accent
+Lilac  #b0abc2  rgb(176, 171, 194) accent deschis
+Mist   #eeecf3  rgb(238, 236, 243) fundal deschis
+Ink    #2a2442  rgb(42, 36, 66)    text
+
+Fonturi: Poppins (titluri), Inter (text), Playfair Display italic (accent)
+Detalii: https://www.think-up.academy/brand
