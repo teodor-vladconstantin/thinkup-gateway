@@ -74,6 +74,17 @@ export default function Index() {
         <ProjectCards />
       </section>
 
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="text-3xl font-bold text-brand-plum md:text-5xl">Urmărește-ne pe Instagram</h2>
+        <a href="https://www.instagram.com/thinkup.academy/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-brand-plum underline underline-offset-4">@thinkup.academy</a>
+        <iframe
+          src="https://www.instagram.com/thinkup.academy/embed"
+          title="Instagram ThinkUp Academy"
+          loading="lazy"
+          className="mx-auto mt-10 h-[580px] w-full max-w-lg border-0"
+        />
+      </section>
+
       {!!partners?.length && (
         <section className="flex min-h-[60vh] items-center bg-brand-mist py-16">
           <div className="mx-auto max-w-6xl px-6">
