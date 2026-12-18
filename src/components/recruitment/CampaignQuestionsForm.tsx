@@ -63,12 +63,12 @@ export default function CampaignQuestionsForm({
                 onValueChange={(next) => onValueChange(question.id, next)}
                 disabled={disabled}
               >
-                <SelectTrigger className="bg-gray-50 border-gray-200 focus:border-purple-500 focus:ring-purple-500/20">
+                <SelectTrigger className="h-10 rounded-none border-brand-plum/40 bg-white px-3 text-sm text-brand-ink focus:border-brand-plum focus:ring-2 focus:ring-brand-mauve/30 focus:ring-offset-0 [&>svg]:text-brand-plum [&>svg]:opacity-100">
                   <SelectValue placeholder="Selectează o opțiune" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none border-brand-plum/40 bg-white text-brand-ink">
                   {(question.options ?? []).map((option) => (
-                    <SelectItem key={option} value={option}>
+                    <SelectItem key={option} value={option} className="cursor-pointer rounded-none text-sm focus:bg-brand-mist focus:text-brand-plum data-[state=checked]:font-semibold data-[state=checked]:text-brand-plum">
                       {option}
                     </SelectItem>
                   ))}
@@ -84,7 +84,7 @@ export default function CampaignQuestionsForm({
                       checked={value === option}
                       onChange={() => onValueChange(question.id, option)}
                       disabled={disabled}
-                      className="h-4 w-4"
+                      className="h-4 w-4 accent-brand-plum"
                     />
                     {option}
                   </label>
@@ -118,7 +118,7 @@ export default function CampaignQuestionsForm({
                 required={question.is_required && !files[question.id]}
                 disabled={disabled}
                 onChange={(event) => onFileChange(question.id, event.target.files?.[0] ?? null)}
-                className="bg-gray-50 border-gray-200 text-gray-700 file:text-gray-700 focus:border-purple-500 focus:ring-purple-500/20"
+                className="rounded-none border-brand-plum/40 bg-white text-brand-ink file:mr-3 file:rounded-none file:border-0 file:bg-brand-mist file:px-3 file:font-semibold file:text-brand-plum focus:border-brand-plum"
               />
             ) : question.type === 'scale' ? (
               (() => {

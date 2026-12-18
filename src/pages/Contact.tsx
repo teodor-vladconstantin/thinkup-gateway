@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { INQUIRY_TYPES, parseInquiryType } from "@/lib/inquiries";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Send } from "lucide-react";
@@ -70,17 +71,18 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="type" className="text-brand-ink">Tipul solicitării</Label>
-                <select
-                  id="type"
-                  name="type"
-                  value={formData.type}
-                  onChange={handleChange}
-                  className="h-10 w-full border border-brand-plum/40 bg-white px-3 text-sm text-gray-900 focus:border-brand-plum focus:outline-none focus:ring-2 focus:ring-brand-mauve/30"
-                >
-                  {INQUIRY_TYPES.map((t) => (
-                    <option key={t.value} value={t.value}>{t.label}</option>
-                  ))}
-                </select>
+                <Select value={formData.type} onValueChange={(type) => setFormData((prev) => ({ ...prev, type }))}>
+                  <SelectTrigger id="type" className="h-10 rounded-none border-brand-plum/40 bg-white px-3 text-sm text-brand-ink focus:border-brand-plum focus:ring-2 focus:ring-brand-mauve/30 focus:ring-offset-0 [&>svg]:text-brand-plum [&>svg]:opacity-100">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-none border-brand-plum/40 bg-white text-brand-ink">
+                    {INQUIRY_TYPES.map((t) => (
+                      <SelectItem key={t.value} value={t.value} className="cursor-pointer rounded-none text-sm focus:bg-brand-mist focus:text-brand-plum data-[state=checked]:font-semibold data-[state=checked]:text-brand-plum">
+                        {t.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-2">
