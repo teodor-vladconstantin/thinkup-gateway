@@ -27,6 +27,9 @@ export default function Index() {
     <div className="bg-white text-brand-ink">
       <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-brand-plum pb-16 pt-36 text-white md:pb-24 md:pt-44">
         <div aria-hidden className="wave-drift absolute inset-0 bg-[url('/waves.svg')] bg-cover" />
+        <p className="rise-in relative mx-auto mb-8 w-full max-w-6xl px-6 text-sm font-semibold uppercase tracking-widest text-white/70">
+          Liderii de mâine, din liceele de azi
+        </p>
         <div className="beam-in relative">
           <Beam>
             <h1 className="text-balance text-4xl font-bold leading-[1.15] text-brand-plum md:text-6xl">
@@ -36,7 +39,7 @@ export default function Index() {
         </div>
         <div style={{ animationDelay: "1.5s" }} className="rise-in relative mx-auto mt-16 flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl text-lg leading-relaxed">
-            ThinkUp Academy sprijină liceeni să conceapă și să conducă proiecte de educație non-formală în școlile și
+            ThinkUp Academy sprijină elevii de liceu să conceapă și să conducă proiecte de educație non-formală în școlile și
             comunitățile lor.
           </p>
           <div className="flex flex-wrap gap-3">

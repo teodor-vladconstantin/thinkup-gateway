@@ -16,7 +16,7 @@ export default function Footer() {
               </h2>
             </Link>
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
-              Sprijinim liceeni să transforme ideile bune în proiecte reale.
+              Liderii de mâine, din liceele de azi.
             </p>
           </div>
 
