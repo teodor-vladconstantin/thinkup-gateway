@@ -12,6 +12,7 @@ createRoot(document.getElementById("root")!).render(
     options={{
       api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
       capture_pageview: "history_change",
+      persistence: "memory", // no cookies/localStorage
     }}
   >
     <Sentry.ErrorBoundary fallback={<p>Something went wrong.</p>} showDialog>
