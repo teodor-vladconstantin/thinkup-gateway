@@ -2,15 +2,12 @@ import PartnerLogos from "@/components/PartnerLogos";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import Beam from "@/components/Beam";
+import Words from "@/components/Words";
+import PinnedYear from "@/components/PinnedYear";
+import RomaniaMap from "@/components/RomaniaMap";
 import ImpactStats from "@/components/ImpactStats";
 import ProjectCards from "@/components/ProjectCards";
 import { supabase } from "@/integrations/supabase/client";
-
-const STEPS = [
-  { title: "Challenge cu temă", text: "În fiecare an stabilim challenge-uri cu o temă centrală." },
-  { title: "Proiecte în licee", text: "Fiecare elev ambasador face un proiect în liceul lui, împreună cu profesorii ambasadori." },
-  { title: "Feedback și note", text: "Proiectele primesc feedback și note pentru inovație, impact și eficiență." },
-];
 
 export default function Index() {
   const { data: partners } = useQuery({
@@ -28,13 +25,16 @@ export default function Index() {
 
   return (
     <div className="bg-white text-brand-ink">
-      <section className="overflow-hidden bg-brand-plum bg-[url('/waves.svg')] bg-cover pb-16 pt-36 text-white md:pb-24 md:pt-44">
-        <Beam>
-          <h1 className="text-balance text-4xl font-bold leading-[1.15] text-brand-plum md:text-6xl">
-            Elevii au idei. Noi îi ajutăm să le ducă la capăt.
-          </h1>
-        </Beam>
-        <div className="mx-auto mt-16 flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
+      <section className="relative overflow-hidden bg-brand-plum pb-16 pt-36 text-white md:pb-24 md:pt-44">
+        <div aria-hidden className="wave-drift absolute inset-0 bg-[url('/waves.svg')] bg-cover" />
+        <div className="beam-in relative">
+          <Beam>
+            <h1 className="text-balance text-4xl font-bold leading-[1.15] text-brand-plum md:text-6xl">
+              <Words text="Elevii au idei. Noi îi ajutăm să le ducă la capăt." />
+            </h1>
+          </Beam>
+        </div>
+        <div style={{ animationDelay: "1.5s" }} className="rise-in relative mx-auto mt-16 flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl text-lg leading-relaxed">
             ThinkUp Academy sprijină liceeni să conceapă și să conducă proiecte de educație non-formală în școlile și
             comunitățile lor.
@@ -54,17 +54,15 @@ export default function Index() {
         <ImpactStats />
       </section>
 
-      <section className="bg-brand-lilac py-20 text-brand-ink md:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-12 text-3xl font-bold md:text-5xl">Un an în ThinkUp</h2>
-          <ol className="grid gap-10 md:grid-cols-3">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="border-t-[10px] border-brand-plum pt-5">
-                <h3 className="text-2xl font-semibold">{i + 1}. {step.title}</h3>
-                <p className="mt-3 text-lg leading-relaxed">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+      <PinnedYear />
+
+      <section className="relative overflow-hidden bg-brand-plum bg-[url('/waves.svg')] bg-cover py-20 text-white md:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 className="text-3xl font-bold md:text-5xl">În 12 județe, de la Suceava la Dolj</h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed">Liceele partenere sunt în orașe mari și în orașe mici. Fiecare proiect pornește de la un elev din liceul lui.</p>
+          </div>
+          <RomaniaMap dark />
         </div>
       </section>
 
@@ -77,7 +75,7 @@ export default function Index() {
         <section className="bg-brand-mist py-16">
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="mb-8 text-2xl font-semibold text-brand-plum">Lucrăm alături de</h2>
-            <PartnerLogos partners={partners} />
+            <PartnerLogos partners={partners} marquee />
           </div>
         </section>
       )}

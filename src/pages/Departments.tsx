@@ -1,24 +1,27 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
+import Reveal from "@/components/Reveal";
 import PageHeader from "@/components/PageHeader";
 import type { Tables } from "@/integrations/supabase/types";
 
 const GRID = "grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3";
 
-function Member({ m, exec }: { m: Tables<"members">; exec?: boolean }) {
+function Member({ m, exec, i = 0 }: { m: Tables<"members">; exec?: boolean; i?: number }) {
   return (
     <figure>
-      <div className="relative aspect-[4/5] overflow-hidden bg-brand-lilac">
-        {m.photo_url && (
-          <img
-            src={m.photo_url}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        )}
-      </div>
+      <Reveal delay={(i % 3) * 0.12}>
+        <div className="relative aspect-[4/5] overflow-hidden bg-brand-lilac">
+          {m.photo_url && (
+            <img
+              src={m.photo_url}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          )}
+        </div>
+      </Reveal>
       <figcaption className="mt-3">
         <p className="font-heading text-lg font-semibold leading-snug text-brand-plum">{m.full_name}</p>
         <p className="mt-1 text-sm text-brand-ink/70">{exec ? m.exec_role ?? m.role : m.role}</p>
@@ -84,8 +87,8 @@ export default function Departments() {
             <div>
               {dept.members.length > 0 ? (
                 <div className={GRID}>
-                  {dept.members.map((m) => (
-                    <Member key={m.id} m={m} exec={isExec(dept.name)} />
+                  {dept.members.map((m, i) => (
+                    <Member key={m.id} m={m} exec={isExec(dept.name)} i={i} />
                   ))}
                 </div>
               ) : (
@@ -96,8 +99,8 @@ export default function Departments() {
                 <div className="mt-14">
                   <h3 className="mb-4 text-xl font-semibold text-brand-plum">Alumni</h3>
                   <div className={GRID}>
-                    {dept.alumni.map((m) => (
-                      <Member key={m.id} m={m} />
+                    {dept.alumni.map((m, i) => (
+                      <Member key={m.id} m={m} i={i} />
                     ))}
                   </div>
                 </div>

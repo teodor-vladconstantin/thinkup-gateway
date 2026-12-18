@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import PageHeader from "@/components/PageHeader";
 import ImpactStats from "@/components/ImpactStats";
 import ProjectCards from "@/components/ProjectCards";
-import { COUNTIES, IMPACT_CHECKED } from "@/lib/impact";
+import RomaniaMap from "@/components/RomaniaMap";
+import { IMPACT_CHECKED } from "@/lib/impact";
 
 const CHALLENGES = [
   { title: "Challenge 0", text: "Elevii ambasadori și-au ales singuri tema proiectului: de la sănătate mintală și educație financiară la robotică și literatură." },
@@ -20,13 +21,9 @@ export default function Impact() {
       </section>
 
       <section className="bg-brand-lilac py-20">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_1.3fr]">
           <h2 className="text-3xl font-bold md:text-5xl">Unde suntem</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-x-8 font-heading text-2xl font-semibold md:grid-cols-4">
-            {COUNTIES.map((county) => (
-              <li key={county} className="border-t-4 border-brand-plum py-4">{county}</li>
-            ))}
-          </ul>
+          <RomaniaMap />
         </div>
       </section>
 
