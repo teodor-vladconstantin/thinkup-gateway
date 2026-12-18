@@ -97,6 +97,7 @@ export default function CampaignQuestionsForm({
                   return (
                     <label key={option} className="flex items-center gap-2 text-sm text-gray-700">
                       <Checkbox
+                        className="h-4 w-4 rounded-none border-brand-plum/60 data-[state=checked]:border-brand-plum data-[state=checked]:bg-brand-plum data-[state=checked]:text-white focus-visible:ring-brand-mauve/40"
                         checked={selected}
                         disabled={disabled}
                         onCheckedChange={(checked) => {
