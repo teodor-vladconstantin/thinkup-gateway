@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import SmoothScroll from "./SmoothScroll";
+import ScrollReveal from "./ScrollReveal";
 import AnnouncementBanner, { BANNER_ROW_HEIGHT_PX } from "./AnnouncementBanner";
 
 export default function PublicLayout() {
@@ -15,6 +16,7 @@ export default function PublicLayout() {
       style={{ "--banner-h": `${bannerCount * BANNER_ROW_HEIGHT_PX}px` } as React.CSSProperties}
     >
       <SmoothScroll />
+      <ScrollReveal />
       <AnnouncementBanner onVisibleCountChange={setBannerCount} />
       <Navbar />
       <div style={{ height: "var(--banner-h)" }} />

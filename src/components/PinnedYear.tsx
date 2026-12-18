@@ -28,12 +28,15 @@ export default function PinnedYear() {
             ))}
           </ol>
         </div>
-        <svg viewBox="0 0 300 400" className="mx-auto hidden h-[60vh] md:block" aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M40 150 C 20 100, 110 70, 205 95 C 280 120, 290 230, 200 280 C 160 300, 120 300, 110 330 C 90 310, 60 290, 45 250 C 25 210, 30 180, 40 150 Z" fill="#685d8e" opacity={0.35} />
-          <path pathLength={1} d="M70 385 C 25 290, 40 150, 130 70 C 165 40, 200 25, 235 18" stroke="#403762" strokeWidth={6} strokeDasharray={1} strokeDashoffset={1 - p} />
-          <path pathLength={1} d="M200 12 L240 16 L228 54" stroke="#403762" strokeWidth={6} strokeDasharray={1} strokeDashoffset={p > 0.92 ? 0 : 1} style={{ transition: "stroke-dashoffset .4s" }} />
-          <path pathLength={1} d="M95 330 C 55 250, 75 150, 135 145 C 175 145, 145 290, 105 325" stroke="#403762" strokeWidth={6} strokeDasharray={1} strokeDashoffset={1 - Math.min(1, p * 1.4)} />
-        </svg>
+        <div data-no-rv className="relative mx-auto hidden aspect-[430/610] h-[62vh] md:block" aria-hidden>
+          <img src="/logo-mark-bubble.png" alt="" className="absolute inset-0 h-full w-full" style={{ opacity: Math.min(1, p * 4) }} />
+          <img
+            src="/logo-mark-stroke.png"
+            alt=""
+            className="absolute inset-0 h-full w-full"
+            style={{ clipPath: `inset(${(1 - Math.min(1, p * 1.1)) * 100}% 0 0 0)` }}
+          />
+        </div>
       </div>
     </section>
   );

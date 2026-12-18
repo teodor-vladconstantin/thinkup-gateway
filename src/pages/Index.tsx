@@ -25,7 +25,7 @@ export default function Index() {
 
   return (
     <div className="bg-white text-brand-ink">
-      <section className="relative overflow-hidden bg-brand-plum pb-16 pt-36 text-white md:pb-24 md:pt-44">
+      <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-brand-plum pb-16 pt-36 text-white md:pb-24 md:pt-44">
         <div aria-hidden className="wave-drift absolute inset-0 bg-[url('/waves.svg')] bg-cover" />
         <div className="beam-in relative">
           <Beam>
@@ -46,7 +46,7 @@ export default function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20 text-brand-plum md:grid md:grid-cols-[1fr_1.3fr] md:gap-16 md:py-28">
+      <section className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-20 text-brand-plum md:grid md:grid-cols-[1fr_1.3fr] md:items-center md:gap-16">
         <div className="mb-10 md:mb-0">
           <h2 className="text-3xl font-bold md:text-5xl">Ce au făcut ambasadorii până acum</h2>
           <Link to="/impact" className="mt-6 inline-block font-semibold underline underline-offset-4">Cum calculăm cifrele</Link>
@@ -56,7 +56,7 @@ export default function Index() {
 
       <PinnedYear />
 
-      <section className="relative overflow-hidden bg-brand-plum bg-[url('/waves.svg')] bg-cover py-20 text-white md:py-28">
+      <section className="relative flex min-h-screen items-center overflow-hidden bg-brand-plum bg-[url('/waves.svg')] bg-cover py-20 text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="text-3xl font-bold md:text-5xl">În 12 județe, de la Suceava la Dolj</h2>
@@ -66,13 +66,13 @@ export default function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <section className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-20">
         <h2 className="mb-10 text-3xl font-bold text-brand-plum md:text-5xl">Trei proiecte din licee</h2>
         <ProjectCards />
       </section>
 
       {!!partners?.length && (
-        <section className="bg-brand-mist py-16">
+        <section className="flex min-h-[60vh] items-center bg-brand-mist py-16">
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="mb-8 text-2xl font-semibold text-brand-plum">Lucrăm alături de</h2>
             <PartnerLogos partners={partners} marquee />
@@ -80,7 +80,7 @@ export default function Index() {
         </section>
       )}
 
-      <section className="bg-brand-plum bg-[url('/waves.svg')] bg-cover py-20 text-white md:py-28">
+      <section className="flex min-h-screen items-center bg-brand-plum bg-[url('/waves.svg')] bg-cover py-20 text-white">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">Vrei să susții următorul challenge?</h2>
           <Link to="/contact?tip=sponsorship" className="mt-8 inline-block bg-brand-lilac px-7 py-3 font-semibold text-brand-ink hover:bg-white">

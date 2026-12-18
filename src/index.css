@@ -102,6 +102,10 @@
 }
 
 @layer utilities {
+  .rv { opacity: 0; transform: translateY(32px); transition: opacity .9s ease var(--d,0s), transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s); }
+  .rv-h { opacity: 0; transform: translateX(-56px); transition: opacity .9s ease var(--d,0s), transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d,0s); }
+  .rv.rv-in { opacity: 1; transform: none; }
+  .rv-h.rv-in { opacity: 1; transform: none; }
   .wave-drift { animation: drift 40s ease-in-out infinite alternate; }
   .beam-in { animation: beam-in 1.1s cubic-bezier(.2,.8,.2,1) both; }
   .word-up { animation: word-up .8s cubic-bezier(.2,.8,.2,1) both; }
