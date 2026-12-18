@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { chunk, fetchCampaignBySlug, fetchQuestions, submitApplication } from '@/lib/recruitment';
 import { Button } from '@/components/ui/button';
 import Turnstile from '@/components/Turnstile';
+import PrivacyNotice from '@/components/PrivacyNotice';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
@@ -248,7 +249,8 @@ export default function Apply() {
                   toast({ title: 'Date lipsă sau invalide', description: message, variant: 'destructive' })
                 }
               />
-              <div className="mt-6">
+              <div className="mt-6 space-y-4">
+                <PrivacyNotice />
                 <Turnstile key={attempt} onToken={setToken} />
               </div>
               </>

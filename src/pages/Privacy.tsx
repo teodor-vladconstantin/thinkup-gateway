@@ -90,16 +90,16 @@ export default function Privacy() {
 
         <LegalSection title="6. Cât păstrăm datele">
           <ul>
-            <li>Mesajele din formularul de contact: până la 12 luni de la ultimul răspuns.</li>
-            <li>Aplicațiile și fișierele atașate: până la 12 luni de la încheierea campaniei. Dacă ești admis, datele necesare participării rămân pe durata ei.</li>
+            <li>Mesajele din formularul de contact: le revizuim și le ștergem manual, de regulă în cel mult 12 luni de la ultimul răspuns.</li>
+            <li>Aplicațiile și fișierele atașate: le revizuim și le ștergem manual, de regulă în cel mult 12 luni de la încheierea campaniei. Dacă ești admis, datele necesare participării rămân pe durata ei.</li>
             <li>Statistici și jurnale de erori: pe perioada stabilită de furnizor, în formă pseudonimizată.</li>
           </ul>
-          <p>După aceste termene, datele se șterg sau se anonimizează, în afară de cazul în care legea ne obligă să le păstrăm mai mult.</p>
+          <p>La cererea ta, ștergem datele mai devreme, în afară de cazul în care legea ne obligă să le păstrăm.</p>
         </LegalSection>
 
         <LegalSection title="7. Cookie-uri și stocare în browser">
           <p>
-            Site-ul nu folosește cookie-uri de marketing sau de urmărire și nu salvează identificatori de analiză în browserul tău. Statisticile PostHog rulează fără cookie-uri și fără stocare locală.
+            Site-ul nu folosește cookie-uri de marketing sau de urmărire și nu salvează identificatori de analiză în browserul tău. Statisticile PostHog rulează fără cookie-uri și fără stocare locală. Protecția anti-spam Cloudflare Turnstile poate folosi mecanisme tehnice strict necesare verificării.
             Platforma de administrare, accesibilă doar echipei, poate stoca o sesiune de autentificare.
           </p>
         </LegalSection>

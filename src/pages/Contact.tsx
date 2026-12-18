@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { usePostHog } from "posthog-js/react";
 import Turnstile from "@/components/Turnstile";
+import PrivacyNotice from "@/components/PrivacyNotice";
 import { submitForm } from "@/lib/submitForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,7 +52,7 @@ export default function Contact() {
       return;
     }
 
-    posthog?.capture('contact_form_submitted', { subject: formData.subject, type: formData.type });
+    posthog?.capture('contact_form_submitted', { type: formData.type });
     toast({
       title: "Mesaj trimis",
       description: "Îți răspundem cât de curând.",
@@ -152,6 +153,8 @@ export default function Contact() {
                   className="min-h-[140px] rounded-none border-brand-plum/40 bg-white focus:border-brand-plum resize-none"
                 />
               </div>
+
+              <PrivacyNotice />
 
               <Turnstile key={attempt} onToken={setToken} />
 
