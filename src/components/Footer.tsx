@@ -23,7 +23,7 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="font-semibold text-brand-lilac">Descoperă</h3>
             <ul className="space-y-2">
-              <li><Link to="/despre" className="text-white/70 hover:text-white transition-colors text-sm">Despre noi</Link></li>
+              <li><Link to="/despre" className="text-white/70 hover:text-white transition-colors text-sm">Povestea ThinkUp</Link></li>
               <li><Link to="/impact" className="text-white/70 hover:text-white transition-colors text-sm">Impact</Link></li>
               <li><Link to="/departments" className="text-white/70 hover:text-white transition-colors text-sm">Departamente</Link></li>
               <li><Link to="/blog" className="text-white/70 hover:text-white transition-colors text-sm">Blog</Link></li>
