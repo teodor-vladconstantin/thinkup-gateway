@@ -12,7 +12,11 @@ export default function ScrollReveal() {
     const main = document.querySelector("main");
     if (!main) return;
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("rv-in"), io.unobserve(e.target))),
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("rv-in");
+          else if (e.boundingClientRect.top > 0) e.target.classList.remove("rv-in"); // scrolled back up: play in reverse
+        }),
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
     const scan = () => {

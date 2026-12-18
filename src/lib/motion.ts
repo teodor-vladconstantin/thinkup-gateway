@@ -3,20 +3,24 @@ import { useEffect, useRef, useState } from "react";
 export const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** True once the element has entered the viewport (stays true). Reduced motion: true at once. */
+/** True while the element is in view or above it; false when it is below the screen. Reduced motion: always true. */
 export function useInView<T extends Element>(threshold = 0.25) {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(prefersReducedMotion);
   useEffect(() => {
     const el = ref.current;
-    if (!el || seen) return;
+    if (!el || prefersReducedMotion()) return;
+    // In view -> true. Left through the bottom edge (scrolled back up) -> false, so the animation plays in reverse.
     const io = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && (setSeen(true), io.disconnect()),
+      ([entry]) => {
+        if (entry.isIntersecting) setSeen(true);
+        else if (entry.boundingClientRect.top > 0) setSeen(false);
+      },
       { threshold },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [seen, threshold]);
+  }, [threshold]);
   return [ref, seen] as const;
 }
 
