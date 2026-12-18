@@ -1,4 +1,6 @@
 import PartnerLogos from "@/components/PartnerLogos";
+import { useEffect } from "react";
+import { setSeo } from "@/lib/seo";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import Beam from "@/components/Beam";
@@ -10,6 +12,7 @@ import ProjectCards from "@/components/ProjectCards";
 import { supabase } from "@/integrations/supabase/client";
 
 export default function Index() {
+  useEffect(() => setSeo(), []);
   const { data: partners } = useQuery({
     queryKey: ["partners-home"],
     queryFn: async () => {

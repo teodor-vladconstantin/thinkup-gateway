@@ -1,8 +1,12 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { setSeo } from "@/lib/seo";
 import Beam from "@/components/Beam";
 import Words from "@/components/Words";
 
 export default function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
+  const seoTitle = typeof title === "string" ? title : undefined;
+  const seoDesc = typeof children === "string" ? children : undefined;
+  useEffect(() => setSeo(seoTitle, seoDesc), [seoTitle, seoDesc]);
   return (
     <header className="relative overflow-hidden bg-brand-plum pb-16 pt-36 text-white md:pb-20">
       <div aria-hidden className="wave-drift absolute inset-0 bg-[url('/waves.svg')] bg-cover" />
