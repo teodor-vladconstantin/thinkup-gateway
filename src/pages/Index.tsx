@@ -1,4 +1,5 @@
 import PartnerLogos from "@/components/PartnerLogos";
+import PressMentions from "@/components/PressMentions";
 import { useEffect } from "react";
 import { setSeo } from "@/lib/seo";
 import { useQuery } from "@tanstack/react-query";
@@ -76,6 +77,8 @@ export default function Index() {
         <h2 className="mb-10 text-3xl font-bold text-brand-plum md:text-5xl">Trei proiecte din licee</h2>
         <ProjectCards />
       </section>
+
+      <PressMentions />
 
       {!!partners?.length && (
         <section className="flex min-h-[60vh] items-center bg-brand-mist py-16">

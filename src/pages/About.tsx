@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import PageHeader from "@/components/PageHeader";
 import LegalSection from "@/components/LegalSection";
+import PressMentions from "@/components/PressMentions";
 
 export default function About() {
   return (
@@ -51,6 +52,7 @@ export default function About() {
           </ul>
         </LegalSection>
       </article>
+      <PressMentions heading="În presă" />
     </div>
   );
 }
