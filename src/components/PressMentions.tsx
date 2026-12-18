@@ -1,5 +1,11 @@
 const PRESS = [
   {
+    outlet: "Adevărul",
+    logo: "/press/adevarul.svg",
+    title: "Liceanul care a organizat o conferință internațională. Va pune bazele unei academii unice în România",
+    href: "https://adevarul.ro/locale/cluj-napoca/liceanul-organizat-conferinta-internationala-vorbit-iohannis-ciolos-boc-pune-bazele-academii-unice-romania-1_5db183e6892c0bb0c6df87ba/index.html",
+  },
+  {
     outlet: "Cluj24",
     logo: "/press/cluj24-header.jpg",
     title: "„ThinkUp Academy”, prima academie din Europa creată de elevi pentru elevi la Cluj",
@@ -24,7 +30,7 @@ export default function PressMentions({ heading = "Au scris despre noi" }: { hea
     <section className="bg-white py-20 text-brand-plum" aria-label={heading}>
       <div className="mx-auto max-w-6xl px-6">
         <h2 className="mb-10 text-3xl font-bold md:text-5xl">{heading}</h2>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {PRESS.map((p) => (
             <a
               key={p.href}
